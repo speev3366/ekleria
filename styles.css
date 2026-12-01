@@ -3539,3 +3539,15 @@ html.js-reveal [data-reveal].is-visible {
       transparent 60%, rgba(9, 5, 3, .5) 78%, rgba(9, 5, 3, .84) 100%);
   }
 }
+
+/* ---------- Hero film start: the film fades in from black on its own (as edited).
+   The still poster appears only as a fallback when autoplay is blocked (iPhone Low
+   Power Mode / "Auto-Play Video Previews" off) — never the system play button. ---------- */
+.hero-video-bg { z-index: -2; opacity: 0; transition: opacity .35s ease; }
+.hero.is-film-blocked .hero-video-bg { opacity: 1; transition-duration: .8s; }
+.hero-video::-webkit-media-controls-start-playback-button,
+.hero-video::-webkit-media-controls-overlay-play-button,
+.hero-video::-webkit-media-controls {
+  display: none !important;
+  -webkit-appearance: none;
+}

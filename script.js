@@ -654,10 +654,11 @@ const heroSources = {
   desktopSafe: "assets/videos/V2ekleria_home_desktop_1920x1080.mp4",
   mobile: "assets/videos/v2ekleria_home_mobile_1080x1920.mp4"
 };
-// the films open with a ~0.6s fade from black; on the very first play we start
-// just after it, so the poster image hands over to the film without a dark dip
-// (later loops still fade through black, as edited)
-const HERO_SKIP_FADE = 0.68;
+// the films open with their own ~0.6s fade from black, so the hero simply starts dark
+// and the film fades itself in — nothing is layered over moving footage (no shimmer).
+// Only if playback has not started shortly after load (iPhone Low Power Mode etc.)
+// does the still poster fade in, so visitors never face an empty screen.
+const HERO_POSTER_FALLBACK_MS = 1500;
 const heroMobileMQ = window.matchMedia("(max-width: 760px)");
 const wantedHeroSrc = () => heroMobileMQ.matches ? heroSources.mobile : heroSources.desktopSafe;
 
@@ -692,11 +693,6 @@ function applyHeroSource() {
     if (!cur.endsWith(src)) {
       video.setAttribute("src", src);
       video.load();
-      video.addEventListener("loadedmetadata", () => {
-        if (video.currentTime < HERO_SKIP_FADE) {
-          try { video.currentTime = HERO_SKIP_FADE; } catch (e) {}
-        }
-      }, { once: true });
     }
     kickHeroVideo(video);
   });
@@ -704,8 +700,17 @@ function applyHeroSource() {
 
 if (heroVideos.main) {
   const mainVideo = heroVideos.main;
+  const heroSection = mainVideo.closest(".hero");
 
   applyHeroSource();
+
+  // poster only as a fallback when the film is blocked / not started yet
+  if (heroSection) {
+    setTimeout(() => {
+      if (mainVideo.paused || mainVideo.currentTime === 0) heroSection.classList.add("is-film-blocked");
+    }, HERO_POSTER_FALLBACK_MS);
+    mainVideo.addEventListener("playing", () => heroSection.classList.remove("is-film-blocked"));
+  }
 
   // retry playback on every readiness milestone — this is what fixes the
   // "black frame until you refresh" first-load race.
