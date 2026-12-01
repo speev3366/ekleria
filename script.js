@@ -125,6 +125,26 @@ const translations = {
     "story.copy4": "Вярваме, че един хубав еклер не е просто десерт. Той е малък повод да се усмихнеш, да отпразнуваш деня или просто да си подариш няколко сладки минути щастие.",
     "story.copy5": "Така започна нашето ново приключение във Варна – с много смелост, щипка вълнение, аромат на прясно изпечени кори, пухкав крем и огромно желание да ви покажем какъв е вкусът на истинския еклер.",
     "story.copy6": "Добре дошли в нашия сладък свят! Заповядайте да опитате история, създавана с любов – хапка по хапка.",
+    "reviews.title": "Какво казват клиентите",
+    "reviews.count": "· 47 отзива в Google",
+    "reviews.q1": "„Уникални еклери! Изключително крехки, нежни и свежи, с чудесен вкус и перфектен крем. Личи си, че са приготвени с внимание към детайла и качествени продукти. Всяка хапка е истинско удоволствие! Определено еклерия, която си заслужава да посетиш отново. Препоръчвам с две ръце!“",
+    "reviews.n1": "Г.П.",
+    "reviews.q2": "„Уникални еклери – съчетание от пухкаво тесто, невероятно фин крем и лъскава глазура, които се топят в устата! Силно препоръчвам това място във Варна!“",
+    "reviews.n2": "Д.Г.",
+    "reviews.q3": "„Това са най-вкусните еклери, които някога съм опитвала! Имат богато разнообразие от видове и са приготвени с висококачествени продукти. Определено са без аналог!“",
+    "reviews.n3": "К.Г.",
+    "reviews.q4": "„Останах изключително доволен от пекарната! Всичко беше прясно, ароматно и с отлично качество. Закуските винаги са топли и много вкусни…“",
+    "reviews.n4": "И.Ж.",
+    "reviews.q5": "„Еклерите са ми от любимите сладкиши и съм купувала от къде ли не, но по-вкусни еклери от тези, не съм яла! Поздравления за старанието!“",
+    "reviews.n5": "М.С.",
+    "reviews.q6": "„Чудесни еклери! Поръчах по телефона, получихме ги в уговорения час добре опаковани. Препоръчвам.“",
+    "reviews.n6": "Д.Д.",
+    "reviews.q7": "„Страхотна пекарна! Еклерите са просто невероятни – свежи, леки и много вкусни. Предлагат и много видове закуски, които са уникални!“",
+    "reviews.n7": "К.А.",
+    "reviews.q8": "„Когато пекарна Еклерия се захване с празника ти… диетите просто нямат шанс! Благодаря за сладката магия и вкусния хаос от щастие!“",
+    "reviews.n8": "Е.Г.",
+    "reviews.q9": "„Вкусът на еклерите ме върна в детството!“",
+    "reviews.n9": "Л.С.",
     "selection.eyebrow": "Селекция",
     "selection.title": "Витрина с ритъм, блясък и аромат.",
     "products.signature.kicker": "Само по поръчка",
@@ -142,8 +162,9 @@ const translations = {
     "caramel.number": "Продукт 01",
     "product.pistachio.number": "Продукт 02",
     "product.white.number": "Продукт 03",
-    "product.dark.number": "Продукт 04",
-    "product.charcoal.number": "Продукт 05",
+    "product.milk.number": "Продукт 04",
+    "product.dark.number": "Продукт 05",
+    "product.charcoal.number": "Продукт 06",
     "caramel.title": "Карамел",
     "caramel.copy": "Еклер с копринен крем и лъскава карамелена глазура, която се стича бавно и оставя дълбок, топъл послевкус. Свеж, лек и изкушаващо балансиран.",
     "caramel.note1": "Приготвен на място",
@@ -152,8 +173,8 @@ const translations = {
     "productCats.eclairs": "Еклери",
     "productCats.order": "Поръчкови",
     "productCats.other": "Друго",
-    "product.roll.number": "Продукт 07",
-    "product.mini.number": "Продукт 06",
+    "product.roll.number": "Продукт 08",
+    "product.mini.number": "Продукт 07",
     "product.new": "Ново",
     "mini.title": "Мини еклери",
     "mini.copy": "По-малки по размер, но първенци по вкус. Нежен крем, любима глазура и перфектният размер за всеки сладък повод.",
@@ -168,6 +189,8 @@ const translations = {
     "flavor.pistachio.copy": "Еклер с изразителна глазура от шам фъстък, фин ядков характер и свеж крем, който балансира сладостта с елегантна плътност.",
     "flavor.white.title": "Бял шоколад",
     "flavor.white.copy": "Нежен еклер с копринена глазура от бял шоколад, мек крем и светъл, чист финал.",
+    "flavor.milk.title": "Млечен шоколад",
+    "flavor.milk.copy": "Еклер с кадифена глазура от млечен шоколад, нежен крем и мек, сладък финал, който буквално се топи в устата.",
     "flavor.dark.title": "Тъмен шоколад",
     "flavor.dark.copy": "По-дълбок шоколадов профил с лъскава глазура, наситен вкус и елегантен какаов финал.",
     "flavor.liquid.title": "Течен шоколад",
@@ -204,8 +227,8 @@ const translations = {
     "hours.sunday": "Неделя",
     "hours.market": "Фермерски пазар Варна",
     "market.visit": "Посетете ни",
-    "market.order": "или направете своята поръчка на тел.",
-    "market.announcement": "Очакваме ви всяка неделя от 10 до 14ч. на Фермерски пазар Варна, ул. Шипка",
+    "market.order": "или поръчайте на тел.",
+    "market.announcement": "Неделя ви очакваме на Фермерски пазар Варна.",
     "contact.title": "Форми за контакт",
     "footer.note": "Специализирана пекарна за еклери във Варна.",
     "footer.copyright": "© 2026 Пекарна Еклерия. Специализирана пекарна за еклери във Варна. Всички права запазени."
@@ -237,6 +260,26 @@ const translations = {
     "story.copy4": "We believe a good eclair is not just a dessert. It is a small reason to smile, to celebrate the day, or simply to treat yourself to a few sweet minutes of happiness.",
     "story.copy5": "That's how our new adventure in Varna began – with plenty of courage, a pinch of excitement, the aroma of freshly baked shells, airy cream and a huge desire to show you the taste of a real eclair.",
     "story.copy6": "Welcome to our sweet world! Come and taste a story crafted with love – bite by bite.",
+    "reviews.title": "What our customers say",
+    "reviews.count": "· 47 Google reviews",
+    "reviews.q1": "“Unique eclairs! Exceptionally crisp, delicate and fresh, with a wonderful taste and perfect cream. You can tell they are made with attention to detail and quality ingredients. Every bite is a real pleasure! Definitely an eclair shop worth visiting again. I recommend it wholeheartedly!”",
+    "reviews.n1": "G.P.",
+    "reviews.q2": "“Unique eclairs – a combination of fluffy pastry, incredibly fine cream and glossy glaze that melt in your mouth! I highly recommend this place in Varna!”",
+    "reviews.n2": "D.G.",
+    "reviews.q3": "“These are the most delicious eclairs I have ever tried! They come in a rich variety and are made with high-quality ingredients. Truly second to none!”",
+    "reviews.n3": "K.G.",
+    "reviews.q4": "“I was extremely pleased with the bakery! Everything was fresh, aromatic and of excellent quality. The breakfast pastries are always warm and very tasty…”",
+    "reviews.n4": "I.Z.",
+    "reviews.q5": "“Eclairs are one of my favourite desserts and I have bought them from all over the place, but I have never eaten tastier eclairs than these! Congratulations on the effort!”",
+    "reviews.n5": "M.S.",
+    "reviews.q6": "“Wonderful eclairs! I ordered by phone and we received them at the agreed time, well packed. I recommend them.”",
+    "reviews.n6": "D.D.",
+    "reviews.q7": "“Great bakery! The eclairs are simply amazing – fresh, light and very tasty. They also offer many kinds of breakfast pastries that are unique!”",
+    "reviews.n7": "K.A.",
+    "reviews.q8": "“When Ekleria bakery takes on your celebration… diets simply don't stand a chance! Thank you for the sweet magic and the delicious chaos of happiness!”",
+    "reviews.n8": "E.G.",
+    "reviews.q9": "“The taste of the eclairs took me back to my childhood!”",
+    "reviews.n9": "L.S.",
     "selection.eyebrow": "Selection",
     "selection.title": "A display with rhythm, gloss and aroma.",
     "products.signature.kicker": "By order only",
@@ -254,8 +297,9 @@ const translations = {
     "caramel.number": "Product 01",
     "product.pistachio.number": "Product 02",
     "product.white.number": "Product 03",
-    "product.dark.number": "Product 04",
-    "product.charcoal.number": "Product 05",
+    "product.milk.number": "Product 04",
+    "product.dark.number": "Product 05",
+    "product.charcoal.number": "Product 06",
     "caramel.title": "Caramel",
     "caramel.copy": "An eclair with silky cream and glossy caramel glaze that drips slowly and leaves a warm, deep finish. Fresh, light and temptingly balanced.",
     "caramel.note1": "Prepared on site",
@@ -264,8 +308,8 @@ const translations = {
     "productCats.eclairs": "Eclairs",
     "productCats.order": "Made to order",
     "productCats.other": "Other",
-    "product.roll.number": "Product 07",
-    "product.mini.number": "Product 06",
+    "product.roll.number": "Product 08",
+    "product.mini.number": "Product 07",
     "product.new": "New",
     "mini.title": "Mini Eclairs",
     "mini.copy": "Smaller in size, first in flavour. Delicate cream, your favourite glaze and the perfect size for every sweet occasion.",
@@ -280,6 +324,8 @@ const translations = {
     "flavor.pistachio.copy": "An eclair with expressive pistachio glaze, a fine nutty character and fresh cream that balances sweetness with elegant depth.",
     "flavor.white.title": "White chocolate",
     "flavor.white.copy": "A delicate eclair with silky white chocolate glaze, soft cream and a clean, light finish.",
+    "flavor.milk.title": "Milk chocolate",
+    "flavor.milk.copy": "An eclair with velvety milk chocolate glaze, delicate cream and a soft, sweet finish that truly melts in your mouth.",
     "flavor.dark.title": "Dark chocolate",
     "flavor.dark.copy": "A deeper chocolate profile with glossy glaze, rich flavor and an elegant cocoa finish.",
     "flavor.liquid.title": "Liquid chocolate",
@@ -316,8 +362,8 @@ const translations = {
     "hours.sunday": "Sunday",
     "hours.market": "Varna Farmers’ Market",
     "market.visit": "Visit us",
-    "market.order": "or place your order by calling",
-    "market.announcement": "Join us every Sunday from 10 am to 2 pm at Varna Farmers’ Market, Shipka Street",
+    "market.order": "or order by phone",
+    "market.announcement": "On Sundays, find us at Varna Farmers’ Market.",
     "contact.title": "Contact options",
     "footer.note": "Specialized eclair bakery in Varna.",
     "footer.copyright": "© 2026 Bakery Ekleria. Specialized eclair bakery in Varna. All rights reserved."
@@ -605,9 +651,13 @@ const heroVideos = {
 //    Low Power Mode / battery-saver (which pauses autoplay). It never gives up:
 //    it retries on every readiness event, on visibility, and on the first user gesture.
 const heroSources = {
-  desktopSafe: "assets/videos/home_video_desktop.mp4",
-  mobile: "assets/videos/home_video_mobile.mp4"
+  desktopSafe: "assets/videos/V2ekleria_home_desktop_1920x1080.mp4",
+  mobile: "assets/videos/v2ekleria_home_mobile_1080x1920.mp4"
 };
+// the films open with a ~0.6s fade from black; on the very first play we start
+// just after it, so the poster image hands over to the film without a dark dip
+// (later loops still fade through black, as edited)
+const HERO_SKIP_FADE = 0.68;
 const heroMobileMQ = window.matchMedia("(max-width: 760px)");
 const wantedHeroSrc = () => heroMobileMQ.matches ? heroSources.mobile : heroSources.desktopSafe;
 
@@ -642,6 +692,11 @@ function applyHeroSource() {
     if (!cur.endsWith(src)) {
       video.setAttribute("src", src);
       video.load();
+      video.addEventListener("loadedmetadata", () => {
+        if (video.currentTime < HERO_SKIP_FADE) {
+          try { video.currentTime = HERO_SKIP_FADE; } catch (e) {}
+        }
+      }, { once: true });
     }
     kickHeroVideo(video);
   });
@@ -1081,7 +1136,8 @@ if (atelierPlayer) {
       el.setAttribute("data-reveal", "");
       // anything already on screen at load reveals immediately (no flash)
       var r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.92 && r.bottom > 0) {
+      // the hero is always on screen at load — its bottom band must never wait for a scroll
+      if (el.closest(".hero") || (r.top < window.innerHeight * 0.92 && r.bottom > 0)) {
         el.classList.add("is-visible");
       } else {
         io.observe(el);
@@ -1465,3 +1521,123 @@ document.querySelectorAll("[data-atelier-player], [data-selection-video]").forEa
   ["loadedmetadata", "durationchange", "timeupdate", "seeked"].forEach(event => video.addEventListener(event, paint));
   paint();
 });
+
+/* ---------- Google reviews strip: very slow seamless drift + subtle scroller ---------- */
+(function () {
+  var track = document.querySelector("[data-reviews-track]");
+  if (!track) return;
+  var viewport = track.parentElement;
+  var scroller = document.querySelector("[data-reviews-scroller]");
+  var thumb = scroller ? scroller.querySelector(".reviews-scroller-thumb") : null;
+
+  Array.prototype.slice.call(track.children).forEach(function (card) {
+    var clone = card.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    track.appendChild(clone);
+  });
+
+  var SPEED = 18;            // px per second — "съвсем бавно"
+  var RESUME_AFTER = 2500;   // ms after the visitor lets go
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var shift = 1, step = 300, maxPos = 1, pos = 0, last = 0;
+  var hovering = false, held = false, visible = true, dragging = false, resumeTimer;
+
+  function wrap(v) { return ((v % shift) + shift) % shift; }
+
+  function measure() {
+    var cards = track.children, half = cards.length / 2;
+    shift = (cards[half].offsetLeft - cards[0].offsetLeft) || 1;
+    step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 300;
+    // scroller range: from the first review to the point where the LAST review
+    // (the 6th, not its clone) sits fully inside the strip with the same side padding
+    var lastCard = cards[half - 1];
+    var pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    var setWidth = lastCard.offsetLeft + lastCard.offsetWidth - cards[0].offsetLeft;
+    maxPos = Math.max(1, Math.min(shift, setWidth + 2 * pad - viewport.clientWidth));
+    pos = wrap(pos);
+    paint();
+  }
+
+  function paint() {
+    track.style.transform = "translate3d(" + (-pos).toFixed(2) + "px, 0, 0)";
+    if (!scroller) return;
+    var w = scroller.clientWidth;
+    var f = Math.min(1, pos / maxPos); // while the loop wraps back, the thumb rests at the end
+    var tw = Math.max(26, Math.min(w, w * viewport.clientWidth / (maxPos + viewport.clientWidth)));
+    thumb.style.width = tw + "px";
+    thumb.style.transform = "translateX(" + ((w - tw) * f).toFixed(2) + "px)";
+    scroller.setAttribute("aria-valuenow", String(Math.round(f * 100)));
+  }
+
+  function hold() { held = true; clearTimeout(resumeTimer); }
+  function release() {
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(function () { held = false; }, RESUME_AFTER);
+  }
+
+  function frame(t) {
+    if (last && visible && !hovering && !held && !reduceMotion && !document.hidden) {
+      pos = wrap(pos + SPEED * Math.min(0.1, (t - last) / 1000));
+      paint();
+    }
+    last = t;
+    requestAnimationFrame(frame);
+  }
+
+  measure();
+  requestAnimationFrame(frame);
+  window.addEventListener("resize", measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+    }).observe(viewport);
+  }
+
+  viewport.addEventListener("mouseenter", function () { hovering = true; });
+  viewport.addEventListener("mouseleave", function () { hovering = false; });
+  viewport.addEventListener("touchstart", hold, { passive: true });
+  viewport.addEventListener("touchend", release, { passive: true });
+
+  if (!scroller) return;
+
+  var grabOffset = 0;
+  function setFromPointer(clientX) {
+    var r = scroller.getBoundingClientRect(), tw = thumb.offsetWidth;
+    var f = (clientX - r.left - grabOffset) / Math.max(1, r.width - tw);
+    pos = Math.max(0, Math.min(1, f)) * maxPos;
+    paint();
+  }
+  scroller.addEventListener("pointerdown", function (e) {
+    var tr = thumb.getBoundingClientRect();
+    // grab the thumb where it was touched; a click on the line centres the thumb there
+    grabOffset = (e.clientX >= tr.left && e.clientX <= tr.right) ? e.clientX - tr.left : tr.width / 2;
+    dragging = true;
+    hold();
+    scroller.classList.add("is-dragging");
+    if (scroller.setPointerCapture) scroller.setPointerCapture(e.pointerId);
+    setFromPointer(e.clientX);
+    e.preventDefault();
+  });
+  scroller.addEventListener("pointermove", function (e) {
+    if (dragging) setFromPointer(e.clientX);
+  });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    scroller.classList.remove("is-dragging");
+    release();
+  }
+  scroller.addEventListener("pointerup", endDrag);
+  scroller.addEventListener("pointercancel", endDrag);
+  scroller.addEventListener("keydown", function (e) {
+    var dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!dir) return;
+    e.preventDefault();
+    hold();
+    pos = wrap(pos + dir * step);
+    paint();
+    release();
+  });
+})();
