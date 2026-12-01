@@ -1580,9 +1580,17 @@ document.querySelectorAll("[data-atelier-player], [data-selection-video]").forEa
     resumeTimer = setTimeout(function () { held = false; }, RESUME_AFTER);
   }
 
+  var momentum = 0; // px/s left over from a finger flick, decays to zero
+
   function frame(t) {
-    if (last && visible && !hovering && !held && !reduceMotion && !document.hidden) {
-      pos = wrap(pos + SPEED * Math.min(0.1, (t - last) / 1000));
+    var dt = last ? Math.min(0.1, (t - last) / 1000) : 0;
+    if (momentum && dt) {
+      pos = wrap(pos + momentum * dt);
+      momentum *= Math.pow(0.04, dt);
+      if (Math.abs(momentum) < 8) momentum = 0;
+      paint();
+    } else if (dt && visible && !hovering && !held && !reduceMotion && !document.hidden) {
+      pos = wrap(pos + SPEED * dt);
       paint();
     }
     last = t;
@@ -1604,6 +1612,45 @@ document.querySelectorAll("[data-atelier-player], [data-selection-video]").forEa
   viewport.addEventListener("mouseleave", function () { hovering = false; });
   viewport.addEventListener("touchstart", hold, { passive: true });
   viewport.addEventListener("touchend", release, { passive: true });
+
+  // drag the reviews directly with a finger (or the mouse); a quick flick glides on.
+  // Vertical swipes are left to the page, so scrolling past the strip still works.
+  var drag = null;
+  viewport.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, pos: pos, lastX: e.clientX, lastT: performance.now(), v: 0, active: false };
+    momentum = 0;
+    hold();
+  });
+  viewport.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.active) {
+      if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
+      drag.active = true;
+      viewport.classList.add("is-dragging");
+      try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    var now = performance.now();
+    drag.v = (e.clientX - drag.lastX) / Math.max(1, now - drag.lastT) * 1000;
+    drag.lastX = e.clientX;
+    drag.lastT = now;
+    pos = wrap(drag.pos - dx);
+    paint();
+    e.preventDefault();
+  });
+  function endStripDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    if (drag.active) {
+      var fresh = performance.now() - drag.lastT < 120;
+      momentum = e && e.type === "pointercancel" || !fresh ? 0 : -Math.max(-2400, Math.min(2400, drag.v));
+      viewport.classList.remove("is-dragging");
+    }
+    drag = null;
+    release();
+  }
+  viewport.addEventListener("pointerup", endStripDrag);
+  viewport.addEventListener("pointercancel", endStripDrag);
 
   if (!scroller) return;
 

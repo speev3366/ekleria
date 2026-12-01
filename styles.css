@@ -3551,3 +3551,13 @@ html.js-reveal [data-reveal].is-visible {
   display: none !important;
   -webkit-appearance: none;
 }
+
+/* reviews: drag/swipe directly on the cards (vertical swipes still scroll the page) */
+.reviews-viewport {
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.reviews-viewport.is-dragging { cursor: grabbing; }
+.reviews-viewport img { -webkit-user-drag: none; }
