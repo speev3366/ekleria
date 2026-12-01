@@ -3561,3 +3561,8 @@ html.js-reveal [data-reveal].is-visible {
 }
 .reviews-viewport.is-dragging { cursor: grabbing; }
 .reviews-viewport img { -webkit-user-drag: none; }
+
+/* hero film: ~10% warmer and ~5% dimmer than the original export, a touch more
+   contrast for crispness. Done in CSS (GPU) so the video files stay untouched. */
+.hero-video,
+.hero-video-bg { filter: sepia(.31) saturate(1.1) brightness(.895) contrast(1.03); }
