@@ -1526,6 +1526,10 @@ body.menu-open .mobile-nav { transform: translateX(0); }
 
 .product-slide-copy h3 {
   margin: 14px 0 18px;
+  /* gradient text is painted only inside the box — give descenders (д, щ, у, р) room
+     at the bottom and cancel it with the margin so nothing moves */
+  padding: 0 .08em .16em 0;
+  margin-bottom: calc(18px - .16em);
   font-size: clamp(2.6rem, 4.6vw, 4.4rem);
   background: linear-gradient(110deg, var(--cream) 10%, var(--gold-3) 55%, var(--cream) 90%);
   background-size: 200% 100%;
@@ -1701,7 +1705,9 @@ body.menu-open .mobile-nav { transform: translateX(0); }
 .eclair-pedestal.trio img:not(:first-child) {
   position: absolute;
   z-index: -1;
-  opacity: .88;
+  /* fully opaque: on light glazes (white chocolate) any transparency let the medallion
+     lettering show through; the depth comes from the darkening filter alone */
+  opacity: 1;
   filter: brightness(.68) drop-shadow(0 24px 30px rgba(0, 0, 0, .55));
 }
 
@@ -3054,8 +3060,9 @@ html.js-reveal [data-reveal].is-visible {
 .new-product-seal:focus-visible { outline: none; filter: drop-shadow(0 0 5px #fff2cc); }
 .mini-new-label { width: 68px; height: 68px; margin-bottom: 14px; }
 .product-slide:nth-child(7)::before { content: "07"; }
+.product-slide:nth-child(8)::before { content: "08"; }
 .mini-render img { height: auto; object-fit: contain; }
-@media (min-width: 981px) { .product-stage { height: 740vh; } }
+@media (min-width: 981px) { .product-stage { height: 840vh; } }
 @media (max-width: 980px) {
   .selection-film { height: 300px; min-height: 0; aspect-ratio: auto; }
 }
@@ -3221,4 +3228,314 @@ html.js-reveal [data-reveal].is-visible {
   background: linear-gradient(90deg, #a67836, #e8b563 65%, #f3d9a4);
   transform: scaleX(0);
   transform-origin: left center;
+}
+
+/* ---------- Google reviews strip (slow horizontal drift) ---------- */
+.reviews-strip {
+  position: relative;
+  margin: clamp(34px, 4vw, 60px) var(--page-pad) 0;
+  padding: clamp(34px, 4vw, 56px) 0 clamp(10px, 2vw, 24px);
+  overflow: hidden;
+}
+.reviews-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 24px;
+  flex-wrap: wrap;
+  padding: 0 clamp(24px, 4vw, 60px);
+  margin-bottom: clamp(22px, 2.6vw, 34px);
+}
+.reviews-head h2 {
+  margin: 0; text-align: left;
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  color: var(--cream);
+}
+.reviews-rating {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding-bottom: 6px;
+  color: var(--gold-2);
+  font-size: 14px; font-weight: 600; letter-spacing: .01em;
+  white-space: nowrap;
+  transition: color .3s var(--ease);
+}
+.reviews-rating:hover { color: var(--gold-3); }
+.reviews-star { font-size: 1.05em; text-shadow: 0 0 12px rgba(232, 181, 99, .55); }
+.reviews-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.reviews-track {
+  display: flex; gap: clamp(16px, 1.8vw, 26px);
+  width: max-content;
+  padding: 6px clamp(24px, 4vw, 60px) 40px;
+  will-change: transform;
+}
+.review-card {
+  flex: none;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+  width: clamp(270px, 30vw, 430px);
+  margin: 0;
+  padding: clamp(24px, 2.4vw, 32px) clamp(24px, 2.4vw, 34px);
+  border: 0;
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(420px 220px at 92% -12%, rgba(200, 151, 63, .13), transparent 58%),
+    var(--espresso);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, .42);
+}
+.review-card blockquote {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.55vw, 1.42rem);
+  line-height: 1.45;
+  color: var(--cream);
+}
+/* the longest review gets a wider card so the whole strip keeps a balanced height */
+.review-card--wide { width: clamp(270px, 46vw, 660px); }
+.review-card figcaption {
+  font-size: 13px; color: var(--cream-50); letter-spacing: .02em;
+}
+@media (max-width: 700px) {
+  .reviews-head { flex-direction: column; align-items: center; text-align: center; }
+  .reviews-head h2 { text-align: center; }
+  .reviews-rating { padding-bottom: 0; }
+  .review-card, .review-card--wide { width: 78vw; max-width: 320px; }
+  .review-card blockquote { font-size: 1.1rem; }
+}
+/* barely-visible scroller under the strip — drag it to move the reviews */
+.reviews-scroller {
+  position: relative;
+  width: clamp(130px, 16vw, 200px);
+  height: 22px;
+  margin: 0 auto;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+  opacity: .55;
+  transition: opacity .35s var(--ease);
+}
+.reviews-scroller::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  height: 1px;
+  translate: 0 -50%;
+  border-radius: 999px;
+  background: rgba(232, 181, 99, .2);
+}
+.reviews-scroller-thumb {
+  position: absolute;
+  left: 0; top: 50%;
+  width: 40px;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 999px;
+  background: var(--gold-2);
+  box-shadow: 0 0 8px rgba(232, 181, 99, .35);
+  will-change: transform;
+}
+.reviews-scroller:hover,
+.reviews-scroller:focus-visible,
+.reviews-scroller.is-dragging { opacity: 1; }
+.reviews-scroller.is-dragging { cursor: grabbing; }
+.reviews-scroller:focus-visible .reviews-scroller-thumb { box-shadow: 0 0 0 3px rgba(232, 181, 99, .25); }
+@media (max-width: 700px) {
+  .reviews-scroller { width: 140px; height: 30px; opacity: .7; }
+}
+
+/* ---------- New full-frame hero films: desktop 16:9 / mobile 9:16 fill the whole hero ---------- */
+.hero-video,
+.hero-video-bg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  translate: none;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: 50% 50%;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+@media (min-width: 981px) {
+  /* the film is sharp edge to edge now — a lighter scrim, just enough for the text column */
+  .hero-shade {
+    background:
+      linear-gradient(90deg, rgba(9, 5, 3, .74) 0%, rgba(9, 5, 3, .46) 30%, rgba(9, 5, 3, .1) 52%, transparent 66%),
+      linear-gradient(180deg, rgba(13, 8, 5, .28) 0%, transparent 26%, rgba(13, 8, 5, .5) 100%);
+  }
+}
+@media (max-width: 980px) {
+  /* phones/tablets: text sits at the top, buttons at the bottom — darken just those bands */
+  .hero-shade {
+    background: linear-gradient(180deg, rgba(9, 5, 3, .80) 0%, rgba(9, 5, 3, .42) 30%, rgba(9, 5, 3, .06) 48%, rgba(9, 5, 3, .18) 62%, rgba(9, 5, 3, .78) 86%, var(--noir) 100%);
+  }
+}
+
+/* ---------- Slimmer header: menu row −25%, gold ribbon −35% (text size unchanged) ---------- */
+.header-main { height: 55px; }
+.brand img { width: 42px; height: 42px; }
+.header-main .lang { padding: 6px 12px; }
+.header-main .menu-toggle { width: 38px; height: 38px; padding: 9.5px; }
+.market-announcement { min-height: 32px; padding-block: 4px; row-gap: 4px; }
+.market-announcement p { line-height: 1.3; }
+@media (max-width: 640px) {
+  .header-main { height: 51px; }
+  .brand img { width: 36px; height: 36px; }
+  .header-main .menu-toggle { width: 36px; height: 36px; padding: 9px; }
+  .market-announcement { padding: 4px 14px; gap: 3px; }
+  .market-announcement > p { line-height: 1.18; }
+  .market-order { padding-bottom: 3px; }
+}
+
+/* ---------- Desktop hero, decluttered: eyebrow centred under the menu, everything else
+   in one band along the bottom — the middle of the screen belongs to the film ---------- */
+@media (min-width: 981px) {
+  .hero-content {
+    width: 100%;
+    max-width: none;
+    min-height: 100svh;
+    justify-content: flex-start;
+    align-items: center;
+    padding: calc(var(--header-h) + 26px) var(--page-pad) 40px;
+  }
+  .hero-content .eyebrow {
+    justify-content: center;
+    white-space: nowrap;
+    margin: 0;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .6), 0 2px 16px rgba(0, 0, 0, .55);
+  }
+  .hero-copy {
+    margin: auto auto 22px;
+    max-width: 78ch;
+    font-size: clamp(1rem, 1.05vw, 1.12rem);
+    line-height: 1.55;
+    text-align: center;
+    text-align-last: center;
+    text-wrap: balance;
+  }
+  .hero-cta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px 18px;
+    width: auto;
+    max-width: 100%;
+  }
+  .hero-services { margin: 0; padding: 14px 24px; }
+  .hero-actions { width: auto; flex-wrap: nowrap; gap: 18px; }
+  .hero-actions .button { flex: 0 0 auto; min-width: 230px; padding: 15px 26px; }
+  .hero-actions::after,
+  .hero::after { display: none; }
+  /* only a soft band at the top (eyebrow) and at the bottom (text + buttons);
+     the centre of the film stays completely clear */
+  .hero-shade {
+    background: linear-gradient(180deg,
+      rgba(9, 5, 3, .66) 0%, rgba(9, 5, 3, .34) 15%, rgba(9, 5, 3, .1) 22%, transparent 30%,
+      transparent 56%, rgba(9, 5, 3, .5) 76%, rgba(9, 5, 3, .82) 100%);
+  }
+}
+
+/* ---------- Desktop hero, "presentation" mode: one slim cinematic band at the bottom ---------- */
+@media (min-width: 981px) {
+  .hero-content { padding-bottom: 30px; }
+  .hero-copy {
+    max-width: none;
+    margin: auto auto 14px;
+    font-size: clamp(.9rem, .92vw, 1rem);
+    font-weight: 500;
+    line-height: 1.5;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .55), 0 2px 14px rgba(0, 0, 0, .45);
+  }
+  .hero-cta { gap: 12px 22px; }
+  /* services pill keeps its original look, just as tall as the compact buttons */
+  .hero-services { padding: 8.5px 22px; }
+  /* compact, quieter buttons (~30% lower) */
+  .hero-actions { gap: 12px; }
+  .hero-actions .button {
+    min-width: 0;
+    padding: 10px 22px;
+    font-size: 10.5px;
+    letter-spacing: .18em;
+    text-shadow: none;
+    box-shadow: 0 0 18px rgba(232, 181, 99, .16), inset 0 1px 0 rgba(246, 234, 210, .12);
+  }
+  .hero-actions .button:hover { box-shadow: 0 0 26px rgba(232, 181, 99, .3), inset 0 1px 0 rgba(246, 234, 210, .16); }
+  /* the bottom shade only needs to cover this slim band now */
+  .hero-shade {
+    background: linear-gradient(180deg,
+      rgba(9, 5, 3, .66) 0%, rgba(9, 5, 3, .34) 15%, rgba(9, 5, 3, .1) 22%, transparent 30%,
+      transparent 70%, rgba(9, 5, 3, .42) 86%, rgba(9, 5, 3, .72) 100%);
+  }
+}
+
+/* ---------- Phone hero, "presentation" mode: 2-line gold ribbon, eyebrow on top,
+   the film clear in the middle, a compact band at the bottom ---------- */
+@media (max-width: 640px) {
+  /* gold ribbon: one flowing, centred block of max 3 lines, messages split by a small star */
+  .market-announcement {
+    display: block;
+    padding: 7px 14px 8px;
+    min-height: 0;
+    font-size: 11.5px;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .market-announcement > p,
+  .market-announcement > p.market-order {
+    display: inline;
+    max-width: none;
+    width: auto;
+    padding: 0;
+    border: 0;
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+  .market-announcement-star { display: none; }
+  /* two messages, one per line */
+  .market-announcement > p,
+  .market-announcement > p.market-order { display: block; white-space: nowrap; font-size: min(11.5px, 2.9vw); }
+  @media (max-width: 359px) {
+    .market-announcement > p,
+    .market-announcement > p.market-order { white-space: normal; }
+  }
+  .market-address-link svg { width: 13px; height: 13px; vertical-align: -2px; }
+
+  /* hero: eyebrow at the top, everything else in a slim band at the bottom */
+  .hero-content { padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .hero-content .eyebrow { text-shadow: 0 1px 3px rgba(0, 0, 0, .6), 0 2px 14px rgba(0, 0, 0, .5); }
+  .hero-copy {
+    margin: auto auto 12px;
+    max-width: 100%;
+    font-size: min(13.2px, 3.43vw);
+    line-height: 1.5;
+    text-align: center;
+    text-align-last: center;
+    text-wrap: balance;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .6), 0 2px 12px rgba(0, 0, 0, .45);
+  }
+  .hero-cta { margin-top: 0; }
+  .hero-services { height: 36px; margin-bottom: 8px; }
+  .hero-actions { flex-wrap: nowrap; gap: 8px; }
+  .hero-actions .button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 10px 6px;
+    font-size: 9.6px;
+    letter-spacing: .08em;
+    white-space: nowrap;
+    text-shadow: none;
+    box-shadow: 0 0 16px rgba(232, 181, 99, .16), inset 0 1px 0 rgba(246, 234, 210, .12);
+  }
+  @media (max-width: 360px) {
+    .hero-actions .button { font-size: 8.4px; letter-spacing: .03em; }
+  }
+  .hero-content::after,
+  .hero-actions::after,
+  .hero::after { display: none; }
+  .hero-shade {
+    background: linear-gradient(180deg,
+      rgba(9, 5, 3, .62) 0%, rgba(9, 5, 3, .3) 26%, transparent 36%,
+      transparent 60%, rgba(9, 5, 3, .5) 78%, rgba(9, 5, 3, .84) 100%);
+  }
 }

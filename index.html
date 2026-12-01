@@ -41,7 +41,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=gold-noir-111">
+    <link rel="stylesheet" href="styles.css?v=gold-noir-124">
 
     <script type="application/ld+json">
     {
@@ -96,23 +96,24 @@
         <a href="#story" data-i18n="nav.story">За нас</a>
         <a href="#selection" data-i18n="nav.selection">Селекция</a>
         <div class="nav-item">
-          <a href="#products" class="products-nav-link"><span data-i18n="nav.products">Продукти</span><span class="nav-new-seal" data-i18n="product.new">Ново</span></a>
+          <a href="#products" class="products-nav-link"><span data-i18n="nav.products">Продукти</span></a>
           <div class="nav-dropdown product-nav-menu" aria-label="Продуктови категории">
             <div class="nav-subitem">
-              <a class="nav-new-category" href="#eclairs" data-product-target="5" data-i18n="productCats.eclairs">Еклери</a>
+              <a href="#eclairs" data-product-target="0" data-i18n="productCats.eclairs">Еклери</a>
               <div class="nav-submenu" aria-label="Видове еклери">
                 <a href="#eclairs" data-product-target="0" data-i18n="caramel.title">Карамел</a>
                 <a href="#eclairs" data-product-target="1" data-i18n="flavor.pistachio.title">Шам фъстък</a>
                 <a href="#eclairs" data-product-target="2" data-i18n="flavor.white.title">Бял шоколад</a>
-                <a href="#eclairs" data-product-target="3" data-i18n="flavor.dark.title">Тъмен шоколад</a>
-                <a href="#eclairs" data-product-target="4" data-i18n="flavor.charcoal.title">Активен въглен</a>
-                <a class="nav-new-product" href="#eclairs" data-product-target="5"><span data-i18n="product.new">Ново</span>: <span data-i18n="mini.title">Мини еклери</span></a>
+                <a href="#eclairs" data-product-target="3" data-i18n="flavor.milk.title">Млечен шоколад</a>
+                <a href="#eclairs" data-product-target="4" data-i18n="flavor.dark.title">Тъмен шоколад</a>
+                <a href="#eclairs" data-product-target="5" data-i18n="flavor.charcoal.title">Активен въглен</a>
+                <a href="#eclairs" data-product-target="6" data-i18n="mini.title">Мини еклери</a>
               </div>
             </div>
             <div class="nav-subitem">
-              <a href="#eclairs" data-product-target="6" data-i18n="productCats.order">Поръчкови</a>
+              <a href="#eclairs" data-product-target="7" data-i18n="productCats.order">Поръчкови</a>
               <div class="nav-submenu" aria-label="Поръчкови продукти">
-                <a href="#eclairs" data-product-target="6" data-i18n="roll.title">Еклерово руло</a>
+                <a href="#eclairs" data-product-target="7" data-i18n="roll.title">Еклерово руло</a>
               </div>
             </div>
             <a href="#other-products" data-i18n="productCats.other">Друго</a>
@@ -122,7 +123,6 @@
         <a href="#visit" data-i18n="nav.contacts">Контакти</a>
       </nav>
       <div class="header-actions">
-        <a class="mobile-new-seal nav-new-seal" href="#mini-eclairs" data-product-target="5" aria-label="Ново: Мини еклери" data-i18n="product.new">Ново</a>
         <button class="lang active" type="button" data-lang="bg" aria-pressed="true">BG</button>
         <button class="lang" type="button" data-lang="en" aria-pressed="false">EN</button>
         <button class="menu-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mobile-nav">
@@ -134,11 +134,11 @@
         <span class="market-announcement-star" aria-hidden="true">✦</span>
         <p class="market-order">
           <a class="market-address-link" href="#bakery-address"><span data-i18n="market.visit">Посетете ни</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></a>
-          <span data-i18n="market.order">или направете своята поръчка на тел.</span>
+          <span data-i18n="market.order">или поръчайте на тел.</span>
           <a class="market-phone-link" href="tel:+359895646009">089 564 6009</a>
         </p>
         <span class="market-announcement-star" aria-hidden="true">✦</span>
-        <p data-i18n="market.announcement">Очакваме ви всяка неделя от 10 до 14ч. на Фермерски пазар Варна, ул. Шипка</p>
+        <p data-i18n="market.announcement">Неделя ви очакваме на Фермерски пазар Варна.</p>
         <span class="market-announcement-star" aria-hidden="true">✦</span>
       </div>
     </header>
@@ -146,7 +146,7 @@
     <nav class="mobile-nav" id="mobile-nav" aria-label="Мобилна навигация">
       <a href="#story" data-i18n="nav.story">За нас</a>
       <a href="#selection" data-i18n="nav.selection">Селекция</a>
-      <a href="#products" class="products-nav-link"><span data-i18n="nav.products">Продукти</span><span class="nav-new-seal" data-i18n="product.new">Ново</span></a>
+      <a href="#products" class="products-nav-link"><span data-i18n="nav.products">Продукти</span></a>
       <a href="#services" data-i18n="nav.services">Услуги</a>
       <a href="#visit" data-i18n="nav.contacts">Контакти</a>
       <a class="button primary mobile-nav-cta" href="#visit" data-contact-cta data-i18n="hero.primary">Посетете ни</a>
@@ -158,8 +158,11 @@
 
     <main id="top">
       <section class="hero">
-        <img class="hero-video-bg" src="assets/images/optimized/hero-poster-live.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
-        <video class="hero-video" data-hero-video="main" autoplay muted loop playsinline preload="auto" poster="assets/images/optimized/hero-poster-live.webp"></video>
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/images/optimized/hero-poster-mobile-v5.webp">
+          <img class="hero-video-bg" src="assets/images/optimized/hero-poster-desktop-v5.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+        </picture>
+        <video class="hero-video" data-hero-video="main" autoplay muted loop playsinline preload="auto"></video>
         <div class="hero-shade"></div>
         <div class="hero-content">
           <p class="eyebrow" data-i18n="hero.eyebrow">Специализирана пекарна за Еклери</p>
@@ -203,6 +206,58 @@
         <figure class="portrait">
           <img loading="lazy" decoding="async" src="assets/images/optimized/founders.webp" alt="Екипът на Пекарна Еклерия">
         </figure>
+      </section>
+
+      <section class="reviews-strip" id="reviews" aria-labelledby="reviews-title">
+        <div class="reviews-head">
+          <h2 id="reviews-title" data-i18n="reviews.title">Какво казват клиентите</h2>
+          <a class="reviews-rating" href="https://www.google.com/maps/place/%D0%9F%D0%B5%D0%BA%D0%B0%D1%80%D0%BD%D0%B0+%D0%95%D0%9A%D0%9B%D0%95%D0%A0%D0%98%D0%AF/@43.2176473,27.8854924,57m/data=!3m1!1e3!4m9!1m2!2m1!1z0J_QvtGB0LXRgtC10YLQtSDQvdC4ICDQs9GALiDQktCw0YDQvdCwLCDRg9C7LiDQn9C-0LQg0JjQs9C-0YLQviA1OCB2YXJuYQ!3m5!1s0x40a45500725c8f8f:0x15cb7eb7ad7bf8bb!8m2!3d43.2176662!4d27.8856834!16s%2Fg%2F11mltx53qh" target="_blank" rel="noopener">
+            5,0 <span class="reviews-star" aria-hidden="true">★</span> <span data-i18n="reviews.count">· 47 отзива в Google</span>
+          </a>
+        </div>
+        <div class="reviews-viewport">
+          <div class="reviews-track" data-reviews-track>
+            <figure class="review-card review-card--wide">
+              <blockquote data-i18n="reviews.q1">„Уникални еклери! Изключително крехки, нежни и свежи, с чудесен вкус и перфектен крем. Личи си, че са приготвени с внимание към детайла и качествени продукти. Всяка хапка е истинско удоволствие! Определено еклерия, която си заслужава да посетиш отново. Препоръчвам с две ръце!“</blockquote>
+              <figcaption data-i18n="reviews.n1">Г.П.</figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote data-i18n="reviews.q2">„Уникални еклери – съчетание от пухкаво тесто, невероятно фин крем и лъскава глазура, които се топят в устата! Силно препоръчвам това място във Варна!“</blockquote>
+              <figcaption data-i18n="reviews.n2">Д.Г.</figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote data-i18n="reviews.q3">„Това са най-вкусните еклери, които някога съм опитвала! Имат богато разнообразие от видове и са приготвени с висококачествени продукти. Определено са без аналог!“</blockquote>
+              <figcaption data-i18n="reviews.n3">К.Г.</figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote data-i18n="reviews.q4">„Останах изключително доволен от пекарната! Всичко беше прясно, ароматно и с отлично качество. Закуските винаги са топли и много вкусни…“</blockquote>
+              <figcaption data-i18n="reviews.n4">И.Ж.</figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote data-i18n="reviews.q5">„Еклерите са ми от любимите сладкиши и съм купувала от къде ли не, но по-вкусни еклери от тези, не съм яла! Поздравления за старанието!“</blockquote>
+              <figcaption data-i18n="reviews.n5">М.С.</figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote data-i18n="reviews.q6">„Чудесни еклери! Поръчах по телефона, получихме ги в уговорения час добре опаковани. Препоръчвам.“</blockquote>
+              <figcaption data-i18n="reviews.n6">Д.Д.</figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote data-i18n="reviews.q7">„Страхотна пекарна! Еклерите са просто невероятни – свежи, леки и много вкусни. Предлагат и много видове закуски, които са уникални!“</blockquote>
+              <figcaption data-i18n="reviews.n7">К.А.</figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote data-i18n="reviews.q8">„Когато пекарна Еклерия се захване с празника ти… диетите просто нямат шанс! Благодаря за сладката магия и вкусния хаос от щастие!“</blockquote>
+              <figcaption data-i18n="reviews.n8">Е.Г.</figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote data-i18n="reviews.q9">„Вкусът на еклерите ме върна в детството!“</blockquote>
+              <figcaption data-i18n="reviews.n9">Л.С.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="reviews-scroller" data-reviews-scroller role="slider" tabindex="0" aria-label="Превъртане на отзивите" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="reviews-scroller-thumb"></span>
+        </div>
       </section>
 
       <section class="video-section section">
@@ -294,15 +349,14 @@
           <p data-i18n="productsSection.copy">В началото на Варна, на ул. "Под Игото" 58, Еклерия превръща десерта в малък ритуал: истински съставки, неустоим крем, фина глазура и свежест, която се усеща още от първата хапка.</p>
         </div>
         <div class="product-categories" aria-label="Категории продукти">
-          <a class="new-product-seal" href="#eclairs" data-product-target="5" aria-label="Ново: Мини еклери"><span data-i18n="product.new">Ново</span></a>
           <a href="#eclairs" data-product-target="0" data-i18n="productCats.eclairs">Еклери</a>
-          <a href="#eclairs" data-product-target="6" data-i18n="productCats.order">Поръчкови</a>
+          <a href="#eclairs" data-product-target="7" data-i18n="productCats.order">Поръчкови</a>
           <a href="#other-products" data-i18n="productCats.other">Друго</a>
         </div>
         <div class="product-stage" id="eclairs" data-product-stage>
           <div class="product-stage-sticky">
             <div class="product-stage-head">
-              <span data-product-count>01 / 07</span>
+              <span data-product-count>01 / 08</span>
               <div class="product-stage-line"><i data-product-progress></i></div>
             </div>
             <div class="product-track" data-product-track>
@@ -346,13 +400,26 @@
                 <div class="product-spotlight">
                   <div class="spotlight-beam"></div>
                   <figure class="eclair-pedestal boutique-render">
-                    <img loading="lazy" decoding="async" src="assets/images/optimized/norm-white-chocolate.webp" alt="Еклер Бял шоколад">
+                    <img loading="lazy" decoding="async" src="assets/images/optimized/norm-white-chocolate-v2.webp" alt="Еклер Бял шоколад">
                   </figure>
                 </div>
               </article>
               <article class="product-slide">
                 <div class="product-slide-copy">
-                  <span data-i18n="product.dark.number">Продукт 04</span>
+                  <span data-i18n="product.milk.number">Продукт 04</span>
+                  <h3 data-i18n="flavor.milk.title">Млечен шоколад</h3>
+                  <p data-i18n="flavor.milk.copy">Еклер с кадифена глазура от млечен шоколад, нежен крем и мек, сладък финал, който буквално се топи в устата.</p>
+                </div>
+                <div class="product-spotlight">
+                  <div class="spotlight-beam"></div>
+                  <figure class="eclair-pedestal boutique-render">
+                    <img loading="lazy" decoding="async" src="assets/images/optimized/norm-milk-chocolate.webp" alt="Еклер Млечен шоколад">
+                  </figure>
+                </div>
+              </article>
+              <article class="product-slide">
+                <div class="product-slide-copy">
+                  <span data-i18n="product.dark.number">Продукт 05</span>
                   <h3 data-i18n="flavor.dark.title">Тъмен шоколад</h3>
                   <p data-i18n="flavor.dark.copy">По-дълбок шоколадов профил с лъскава глазура, наситен вкус и елегантен какаов финал.</p>
                 </div>
@@ -365,7 +432,7 @@
               </article>
               <article class="product-slide">
                 <div class="product-slide-copy">
-                  <span data-i18n="product.charcoal.number">Продукт 05</span>
+                  <span data-i18n="product.charcoal.number">Продукт 06</span>
                   <h3 data-i18n="flavor.charcoal.title">Активен въглен</h3>
                   <p data-i18n="flavor.charcoal.copy">Специалитетът на Еклерия: еклер с активен въглен, контрастен крем и драматична визия, създадена да се помни.</p>
                 </div>
@@ -378,8 +445,7 @@
               </article>
               <article class="product-slide mini-product" id="mini-eclairs">
                 <div class="product-slide-copy">
-                  <span data-i18n="product.mini.number">Продукт 06</span>
-                  <div class="mini-new-label" data-i18n="product.new">Ново</div>
+                  <span data-i18n="product.mini.number">Продукт 07</span>
                   <h3 data-i18n="mini.title">Мини еклери</h3>
                   <p data-i18n="mini.copy">По-малки по размер, но първенци по вкус. Нежен крем, любима глазура и перфектният размер за всеки сладък повод.</p>
                 </div>
@@ -392,7 +458,7 @@
               </article>
               <article class="product-slide">
                 <div class="product-slide-copy">
-                  <span data-i18n="product.roll.number">Продукт 07</span>
+                  <span data-i18n="product.roll.number">Продукт 08</span>
                   <h3 data-i18n="roll.title">Еклерово руло</h3>
                   <p data-i18n="roll.copy">Руло с пухкаво тесто и нежен крем, завършено със заливка по ваш избор, което се предлага по предварително направена поръчка.</p>
                   <ul class="glaze-list">
@@ -556,7 +622,7 @@
       <span class="footer-copy" data-i18n="footer.copyright">© 2026 Пекарна Еклерия. Специализирана пекарна за еклери във Варна. Всички права запазени.</span>
     </footer>
 
-    <script src="script.js?v=gold-noir-60"></script>
+    <script src="script.js?v=gold-noir-73"></script>
   </body>
 </html>
 
