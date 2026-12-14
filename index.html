@@ -547,7 +547,8 @@
           <p class="order-intro" data-i18n="order.intro">Изберете от каталога, посочете брой и вкус и вземете поръчката от Пекарна Еклерия или я получете с доставка.</p>
         </div>
         <div class="order-frame">
-          <!-- ERP order form (app.ekleria.bg) — embed code as provided, do not edit -->
+          <!-- ERP order form (app.ekleria.bg) — embed code as provided. One change (14.12): the frame takes the reported height as is;
+               the original "+ 4" made the form grow by 4px forever, because the form measures itself by the frame height. -->
           <iframe id="ekleria-order" src="https://app.ekleria.bg/client_orders?embed=1"
             title="Поръчка" loading="lazy"
             style="width:100%;border:0;min-height:900px;display:block"
@@ -560,7 +561,7 @@
             }
             window.addEventListener('message', function (e) {
               if (!f || e.source !== f.contentWindow || !e.data) return;
-              if (e.data.type === 'prodsync-height') { f.style.height = (e.data.height + 4) + 'px'; view(); }
+              if (e.data.type === 'prodsync-height') { f.style.height = Math.ceil(e.data.height) + 'px'; view(); }
               if (e.data.type === 'prodsync-top' && f.getBoundingClientRect().top < 0) f.scrollIntoView({behavior: 'smooth'});
             });
             window.addEventListener('scroll', view, {passive: true});
