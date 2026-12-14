@@ -4251,3 +4251,24 @@ html.js-reveal [data-reveal].is-visible {
 /* rotating facts: the old line fades out first, then the new one comes in (no overlap) */
 .service-list .service-ticker-track > span.is-out { transition: opacity .22s ease, transform .3s var(--ease); }
 .service-list .service-ticker-track > span.is-on { transition: opacity .4s var(--ease) .2s, transform .45s var(--ease) .2s; }
+
+/* company details and the legal pages of the order form (required for online orders) */
+.footer-legal {
+  margin: 0 0 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  font-size: .78rem;
+  letter-spacing: .04em;
+  color: rgba(246, 234, 210, .55);
+}
+.footer-legal i { font-style: normal; color: var(--bronze); }
+.footer-legal a {
+  color: var(--gold-3);
+  text-decoration: underline;
+  text-decoration-color: rgba(232, 181, 99, .4);
+  text-underline-offset: 3px;
+}
+.footer-legal a:hover { text-decoration-color: var(--gold-2); }
+@media (max-width: 640px) { .footer-legal { gap: 4px 14px; } .footer-legal i { display: none; } }

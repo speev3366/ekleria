@@ -481,6 +481,16 @@ html.xmas-v6 .hero-content .eyebrow { translate: 0 26px; }
 }
 .xw-text .xw-link:hover { color: #5e3d17; text-decoration-color: #8a5a28; }
 .xw ::selection { background: #2a190d; color: #f3d9a4; -webkit-text-fill-color: #f3d9a4; }
+/* the garland hangs from the menu: when the menu slides away on scroll, it goes with it */
+.xm-hang {
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1), opacity .35s ease;
+  will-change: transform;
+}
+.site-header.header-hidden ~ .xm-hang {
+  transform: translateY(-190px);
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .xm-glow, .xm-star { animation: none !important; }
 }

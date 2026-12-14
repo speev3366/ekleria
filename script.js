@@ -272,6 +272,9 @@ const translations = {
     "market.corporate": "Фирмени поръчки, събития и кетъринг.",
     "contact.title": "Форми за контакт",
     "footer.note": "Специализирана пекарна за еклери във Варна.",
+    "footer.eik": "ЕИК 208432512",
+    "footer.terms": "Общи условия",
+    "footer.privacy": "Политика за поверителност",
     "footer.copyright": "© 2026 Пекарна Еклерия. Специализирана пекарна за еклери във Варна. Всички права запазени."
   },
   en: {
@@ -448,6 +451,9 @@ const translations = {
     "market.corporate": "Corporate orders, events and catering.",
     "contact.title": "Contact options",
     "footer.note": "Specialized eclair bakery in Varna.",
+    "footer.eik": "UIC 208432512",
+    "footer.terms": "Terms and conditions",
+    "footer.privacy": "Privacy policy",
     "footer.copyright": "© 2026 Bakery Ekleria. Specialized eclair bakery in Varna. All rights reserved."
   }
 };
