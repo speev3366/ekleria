@@ -104,7 +104,11 @@ const translations = {
     "nav.products": "Продукти",
     "nav.services": "Услуги",
     "nav.visit": "Посетете ни",
+    "nav.order": "Поръчай",
     "nav.contacts": "Контакти",
+    "order.eyebrow": "Онлайн поръчка",
+    "order.title": "Поръчайте еклери онлайн.",
+    "order.intro": "Изберете от каталога, посочете брой и вкус и вземете поръчката от Пекарна Еклерия или я получете с доставка.",
     "hero.eyebrow": "Специализирана пекарна за Еклери",
     "hero.title": "Пресни еклери във Варна",
     "hero.copy": "Място, в което фокусът е един: различни видове еклери по оригинална рецепта, приготвени на място с истински съставки, неустоим крем и фина глазура.",
@@ -205,19 +209,37 @@ const translations = {
     "gallery.eyebrow": "Галерия",
     "gallery.title": "Гланц, крем и характер.",
     "services.eyebrow": "Услуги",
-    "services.title": "От витрината до вашата трапеза.",
-    "services.intro": "Искате да опитате от нашите изкусителни произведения или да обсъдим възможност за партньорство? Не се колебайте да ни посетите или да се свържете с нас.",
-    "services.one.title": "Кетъринг услуги",
-    "services.one.copy": "Поръчайте от нашите сладки произведения за вашия специален повод.",
+    "services.title": "От нашата пекарна до вашия бизнес.",
+    "services.intro": "Приготвяме еклери всеки ден — от една кутия за вкъщи до големи поръчки за магазини, заведения и фирмени събития.",
+    "services.one.title": "Кетъринг и събития",
+    "services.one.copy": "Мини еклери и асорти от вкусове за сватби, рождени дни и фирмени партита.",
     "services.two.title": "Доставка до адрес",
-    "services.two.copy": "Доставяме пресни еклери до дома или на посочен от вас адрес във Варна - бързо, грижливо опаковани и уточнени директно с екипа.",
+    "services.two.copy": "Пресни еклери до дома или офиса във Варна — грижливо опаковани и уточнени директно с екипа.",
     "services.three.title": "Зареждане на магазини и HoReCa",
-    "services.three.copy": "Зареждаме магазини, кафетерии и сладкарници с печива и десерти за партньори, които търсят постоянство и разпознаваем вкус.",
+    "services.three.copy": "Редовни доставки на еклери за магазини, кафенета, сладкарници и хотели — с постоянно качество и разпознаваем вкус.",
+    "services.corp.title": "Фирмени поръчки",
+    "services.corp.copy": "Почерпете екипа, клиентите и партньорите си — за фирмени събития, празници и коледни подаръци.",
+    "services.three.f1": "Редовни заявки",
+    "services.three.f2": "Доставка до обекта",
+    "services.corp.f1": "Фирмени събития",
+    "services.corp.f2": "Коледни подаръци",
+    "services.corp.f3": "Доставка до офиса",
+    "services.one.f1": "Мини еклери",
+    "services.one.f2": "Асорти от вкусове",
+    "services.two.f1": "Варна",
+    "services.quote": "Поискайте оферта",
+    "services.orderOnline": "Поръчайте онлайн",
+    "services.contact": "Предпочитате да ни пишете?",
+    "nav.firms": "Фирми",
+    "services.order": "Поръчай",
+    "services.three.f3": "Партньорски отношения",
+    "services.two.f2": "Грижливо опаковани",
     "visit.eyebrow": "Посетете ни",
     "visit.title": "гр. Варна, ул. Под Игото 58",
     "visit.titleLine1": "гр. Варна, ул.",
     "visit.titleLine2": "Под Игото 58",
     "visit.map": "Виж на картата",
+    "visit.mapOpen": "Отвори в Google Maps",
     "review.title": "Оценете ни в Google",
     "review.copy": "Вашата обратна връзка е ценна за нас. Ще се радваме да ни оцените.",
     "visit.copy": "Заповядайте за пресни еклери по оригинална рецепта, закуски и поръчки за специални поводи.",
@@ -226,9 +248,28 @@ const translations = {
     "hours.saturday": "Събота",
     "hours.sunday": "Неделя",
     "hours.market": "Фермерски пазар Варна",
+    "holiday.title": "Празнично работно време",
+    "holiday.dec": "Декември",
+    "holiday.jan": "Януари",
+    "holiday.mon": "пн",
+    "holiday.tue": "вт",
+    "holiday.wed": "ср",
+    "holiday.thu": "чт",
+    "holiday.fri": "пт",
+    "holiday.sat": "сб",
+    "holiday.sun": "нд",
+    "holiday.openLabel": "Работим",
+    "holiday.openDays": "29 и 30.12",
+    "holiday.offLabel": "Почиваме",
+    "holiday.offDays": "24–28.12 и 31.12–03.01",
+    "holiday.back": "От 4 януари отново работим по обичайния график.",
     "market.visit": "Посетете ни",
     "market.order": "или поръчайте на тел.",
     "market.announcement": "Неделя ви очакваме на Фермерски пазар Варна.",
+    "market.catalog": "Поръчайте онлайн.",
+    "market.new": "Ново!",
+    "market.treat": "Зареждаме кафенета, магазини и хотели.",
+    "market.corporate": "Фирмени поръчки, събития и кетъринг.",
     "contact.title": "Форми за контакт",
     "footer.note": "Специализирана пекарна за еклери във Варна.",
     "footer.copyright": "© 2026 Пекарна Еклерия. Специализирана пекарна за еклери във Варна. Всички права запазени."
@@ -239,7 +280,11 @@ const translations = {
     "nav.products": "Products",
     "nav.services": "Services",
     "nav.visit": "Visit",
+    "nav.order": "Order",
     "nav.contacts": "Contacts",
+    "order.eyebrow": "Online order",
+    "order.title": "Order eclairs online.",
+    "order.intro": "Choose from the catalogue, pick the quantity and flavours, then collect your order from Ekleria Bakery or have it delivered.",
     "hero.eyebrow": "Specialized eclair bakery",
     "hero.title": "Original-recipe eclairs.",
     "hero.copy": "A place with one clear focus: different kinds of original-recipe eclairs, prepared on site with real ingredients, irresistible cream and fine glaze.",
@@ -340,19 +385,37 @@ const translations = {
     "gallery.eyebrow": "Gallery",
     "gallery.title": "Gloss, cream and character.",
     "services.eyebrow": "Services",
-    "services.title": "From our display to your table.",
-    "services.intro": "Would you like to try our tempting creations or discuss a partnership? Don't hesitate to visit us or get in touch.",
-    "services.one.title": "Catering services",
-    "services.one.copy": "Order from our sweet creations for your special occasion.",
+    "services.title": "From our bakery to your business.",
+    "services.intro": "We make eclairs every day — from a single box for home to large orders for shops, venues and corporate events.",
+    "services.one.title": "Catering and events",
+    "services.one.copy": "Mini eclairs and mixed flavours for weddings, birthdays and company parties.",
     "services.two.title": "Delivery to your address",
-    "services.two.copy": "We deliver fresh eclairs to your home or any address in Varna - quick, carefully packed and arranged directly with the team.",
+    "services.two.copy": "Fresh eclairs to your home or office in Varna — carefully packed and arranged directly with the team.",
     "services.three.title": "Retail and HoReCa supply",
-    "services.three.copy": "We supply shops, cafes and patisseries with bakes and desserts for partners looking for consistency and a recognizable flavor.",
+    "services.three.copy": "Regular eclair deliveries for shops, cafés, patisseries and hotels — with consistent quality and a recognisable taste.",
+    "services.corp.title": "Corporate orders",
+    "services.corp.copy": "Treat your team, clients and partners — for company events, celebrations and Christmas gifts.",
+    "services.three.f1": "Regular orders",
+    "services.three.f2": "Delivery to your venue",
+    "services.corp.f1": "Corporate events",
+    "services.corp.f2": "Christmas gifts",
+    "services.corp.f3": "Delivery to the office",
+    "services.one.f1": "Mini eclairs",
+    "services.one.f2": "Mixed flavours",
+    "services.two.f1": "Varna",
+    "services.quote": "Request a quote",
+    "services.orderOnline": "Order online",
+    "services.contact": "Prefer to write to us?",
+    "nav.firms": "Business",
+    "services.order": "Order",
+    "services.three.f3": "Long-term partnership",
+    "services.two.f2": "Carefully packed",
     "visit.eyebrow": "Visit us",
     "visit.title": "Varna, 58 Pod Igoto St.",
     "visit.titleLine1": "Varna,",
     "visit.titleLine2": "58 Pod Igoto St.",
     "visit.map": "View on the map",
+    "visit.mapOpen": "Open in Google Maps",
     "review.title": "Rate us on Google",
     "review.copy": "Your feedback matters to us. We'd love your rating.",
     "visit.copy": "Visit us for fresh original-recipe eclairs, pastries and orders for special occasions.",
@@ -361,9 +424,28 @@ const translations = {
     "hours.saturday": "Saturday",
     "hours.sunday": "Sunday",
     "hours.market": "Varna Farmers’ Market",
+    "holiday.title": "Holiday opening hours",
+    "holiday.dec": "December",
+    "holiday.jan": "January",
+    "holiday.mon": "Mon",
+    "holiday.tue": "Tue",
+    "holiday.wed": "Wed",
+    "holiday.thu": "Thu",
+    "holiday.fri": "Fri",
+    "holiday.sat": "Sat",
+    "holiday.sun": "Sun",
+    "holiday.openLabel": "Open",
+    "holiday.openDays": "29 & 30 Dec",
+    "holiday.offLabel": "Closed",
+    "holiday.offDays": "24–28 Dec & 31 Dec – 3 Jan",
+    "holiday.back": "Regular hours resume on 4 January.",
     "market.visit": "Visit us",
     "market.order": "or order by phone",
     "market.announcement": "On Sundays, find us at Varna Farmers’ Market.",
+    "market.catalog": "Order online.",
+    "market.new": "New!",
+    "market.treat": "We supply cafés, shops and hotels.",
+    "market.corporate": "Corporate orders, events and catering.",
     "contact.title": "Contact options",
     "footer.note": "Specialized eclair bakery in Varna.",
     "footer.copyright": "© 2026 Bakery Ekleria. Specialized eclair bakery in Varna. All rights reserved."
@@ -459,6 +541,54 @@ function renderHeroCopy(text, run) {
   }));
 }
 
+// Pre-filled e-mails for the "Request a quote" buttons (opens the visitor's own mail app).
+const QUOTE_MAIL = "pekarnaekleria@gmail.com";
+const quoteMailTemplates = {
+  "bg": {
+    "horeca": {
+      "s": "Запитване за оферта – зареждане на обект",
+      "b": "Здравейте,\r\n\r\nИнтересуваме се от редовни доставки на еклери.\r\n\r\nФирма / обект:\r\nТип обект (магазин, кафене, хотел…):\r\nАдрес:\r\nПриблизително количество и честота:\r\nТелефон за връзка:\r\n\r\nПоздрави,"
+    },
+    "corporate": {
+      "s": "Запитване за оферта – фирмена поръчка",
+      "b": "Здравейте,\r\n\r\nБихме искали оферта за фирмена поръчка на еклери.\r\n\r\nФирма:\r\nПовод (фирмено събитие, празник, подаръци…):\r\nДата и час:\r\nПриблизителен брой:\r\nАдрес за доставка:\r\nТелефон за връзка:\r\n\r\nПоздрави,"
+    },
+    "catering": {
+      "s": "Запитване за оферта – кетъринг / събитие",
+      "b": "Здравейте,\r\n\r\nБихме искали оферта за еклери за събитие.\r\n\r\nПовод:\r\nДата и място:\r\nБрой гости или брой еклери:\r\nПредпочитани вкусове:\r\nТелефон за връзка:\r\n\r\nПоздрави,"
+    },
+    "general": {
+      "s": "Запитване от сайта",
+      "b": "Здравейте,\r\n\r\n\r\n\r\nПоздрави,"
+    }
+  },
+  "en": {
+    "horeca": {
+      "s": "Quote request – regular supply",
+      "b": "Hello,\r\n\r\nWe are interested in regular eclair deliveries.\r\n\r\nCompany / venue:\r\nType of venue (shop, café, hotel…):\r\nAddress:\r\nApproximate quantity and frequency:\r\nContact phone:\r\n\r\nKind regards,"
+    },
+    "corporate": {
+      "s": "Quote request – corporate order",
+      "b": "Hello,\r\n\r\nWe would like a quote for a corporate eclair order.\r\n\r\nCompany:\r\nOccasion (company event, celebration, gifts…):\r\nDate and time:\r\nApproximate quantity:\r\nDelivery address:\r\nContact phone:\r\n\r\nKind regards,"
+    },
+    "catering": {
+      "s": "Quote request – catering / event",
+      "b": "Hello,\r\n\r\nWe would like a quote for eclairs for an event.\r\n\r\nOccasion:\r\nDate and venue:\r\nNumber of guests or eclairs:\r\nPreferred flavours:\r\nContact phone:\r\n\r\nKind regards,"
+    },
+    "general": {
+      "s": "Enquiry from the website",
+      "b": "Hello,\r\n\r\n\r\n\r\nKind regards,"
+    }
+  }
+};
+function updateMailLinks(language) {
+  const set = quoteMailTemplates[language] || quoteMailTemplates.bg;
+  document.querySelectorAll("[data-mail]").forEach((link) => {
+    const t = set[link.dataset.mail];
+    if (t) link.href = "mailto:" + QUOTE_MAIL + "?subject=" + encodeURIComponent(t.s) + "&body=" + encodeURIComponent(t.b);
+  });
+}
+
 function setLanguage(language) {
   currentLanguage = language;
   document.documentElement.lang = language;
@@ -470,6 +600,8 @@ function setLanguage(language) {
   });
 
   // replay the writing effect for the (possibly just-swapped) hero line
+  updateMailLinks(language);
+
   writeOnHeroCopy(translations[language]["hero.copy"]);
 
   document.querySelectorAll(".lang").forEach((button) => {
@@ -1266,7 +1398,6 @@ if (atelierPlayer) {
       if (!img) return;
       for (var k = 0; k < 2; k++) {
         var clone = img.cloneNode(true);
-        clone.removeAttribute("loading");
         clone.setAttribute("aria-hidden", "true");
         fig.appendChild(clone);
       }
@@ -1693,3 +1824,109 @@ document.querySelectorAll("[data-atelier-player], [data-selection-video]").forEa
     release();
   });
 })();
+
+// Holiday hours note: hides itself automatically once the holidays are over.
+(function () {
+  var note = document.querySelector("[data-holiday-end]");
+  if (!note) return;
+  var end = new Date(note.getAttribute("data-holiday-end") + "T00:00:00");
+  if (!isNaN(end) && Date.now() >= end.getTime()) note.hidden = true;
+})();
+
+/* ============================================================
+   Services: rotating facts in each card, gold highlight of a card,
+   and the "Фирми" menu link that points at the HoReCa card.
+   ============================================================ */
+(function initServiceCards() {
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".service-list--photo article"));
+  if (!cards.length) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* --- rotating facts: one pill per card, the cards change one after another --- */
+  var tickers = Array.prototype.slice.call(document.querySelectorAll("[data-ticker]"));
+  var onScreen = false;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) { onScreen = entries[0].isIntersecting; }, { rootMargin: "100px" })
+      .observe(document.querySelector(".service-list--photo"));
+  } else onScreen = true;
+  function step(ticker) {
+    var items = ticker.querySelectorAll(".service-ticker-track > span");
+    if (items.length < 2) return;
+    var cur = ticker.querySelector(".service-ticker-track > span.is-on") || items[0];
+    var i = Array.prototype.indexOf.call(items, cur);
+    var next = items[(i + 1) % items.length];
+    cur.classList.remove("is-on");
+    cur.classList.add("is-out");
+    next.classList.remove("is-out");
+    next.classList.add("is-on");
+    setTimeout(function () { cur.classList.remove("is-out"); }, 500);
+  }
+  if (!reduce && tickers.length) {
+    setInterval(function () {
+      if (!onScreen || document.hidden) return;
+      tickers.forEach(function (t, n) { setTimeout(function () { step(t); }, n * 320); });
+    }, 2800);
+  }
+
+  /* --- gold frame: hover (CSS), a click on a card keeps it marked --- */
+  function pick(card, flash) {
+    cards.forEach(function (c) { if (c !== card) c.classList.remove("is-picked", "is-flash"); });
+    if (!card) return;
+    card.classList.add("is-picked");
+    if (flash && !reduce) {
+      card.classList.remove("is-flash");
+      void card.offsetWidth;
+      card.classList.add("is-flash");
+      setTimeout(function () { card.classList.remove("is-flash"); }, 2300);
+    }
+  }
+  cards.forEach(function (card) {
+    card.addEventListener("click", function (e) {
+      if (e.target.closest("a")) return;           // buttons keep doing their own job
+      if (card.classList.contains("is-picked")) card.classList.remove("is-picked");
+      else pick(card, false);
+    });
+  });
+  /* used by the menu link and by the holiday wish */
+  window.ekleriaHighlightService = function (id) {
+    var card = document.getElementById(id);
+    if (!card) return;
+    setTimeout(function () { pick(card, true); }, 450);
+  };
+
+  /* --- links that point at one particular card (e.g. "Фирмени поръчки…" in the gold ribbon) --- */
+  document.querySelectorAll("[data-highlight]").forEach(function (link) {
+    var card = document.getElementById(link.getAttribute("data-highlight"));
+    if (!card) return;
+    link.addEventListener("mouseenter", function () { card.classList.add("is-lit"); });
+    link.addEventListener("mouseleave", function () { card.classList.remove("is-lit"); });
+    link.addEventListener("click", function () { window.ekleriaHighlightService(card.id); });
+  });
+
+  /* --- "Фирми": hover lights up the HoReCa card, a click takes you there and marks it --- */
+  var firmsCard = document.getElementById("service-horeca");
+  document.querySelectorAll("[data-firms-link]").forEach(function (link) {
+    link.addEventListener("mouseenter", function () { if (firmsCard) firmsCard.classList.add("is-lit"); });
+    link.addEventListener("mouseleave", function () { if (firmsCard) firmsCard.classList.remove("is-lit"); });
+    link.addEventListener("focus", function () { if (firmsCard) firmsCard.classList.add("is-lit"); });
+    link.addEventListener("blur", function () { if (firmsCard) firmsCard.classList.remove("is-lit"); });
+    link.addEventListener("click", function () { window.ekleriaHighlightService("service-horeca"); });
+  });
+})();
+
+/* While the page is being scrolled, the gold text sheen (the only animation that has to
+   repaint) waits; it continues from the same spot as soon as the scrolling stops. */
+(function pauseSheenWhileScrolling() {
+  var root = document.documentElement, timer = 0, on = false;
+  window.addEventListener("scroll", function () {
+    if (!on) { on = true; root.classList.add("is-scrolling"); }
+    clearTimeout(timer);
+    timer = setTimeout(function () { on = false; root.classList.remove("is-scrolling"); }, 160);
+  }, { passive: true });
+})();
+
+/* a mouse click on a ribbon link should not leave a focus frame around it */
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest(".market-announcement a");
+  if (a && e.detail) a.blur();
+});

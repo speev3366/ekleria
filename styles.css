@@ -3562,7 +3562,692 @@ html.js-reveal [data-reveal].is-visible {
 .reviews-viewport.is-dragging { cursor: grabbing; }
 .reviews-viewport img { -webkit-user-drag: none; }
 
-/* hero film: ~10% warmer and ~5% dimmer than the original export, a touch more
-   contrast for crispness. Done in CSS (GPU) so the video files stay untouched. */
+/* hero film colour grade — set 14.12.2026 with the video tuner (cooler, deeper, light vignette).
+   Previous grade: sepia(.31) saturate(1.1) brightness(.895) contrast(1.03), no overlays.
+   Done in CSS (GPU) so the video files stay untouched. */
 .hero-video,
-.hero-video-bg { filter: sepia(.31) saturate(1.1) brightness(.895) contrast(1.03); }
+.hero-video-bg { filter: sepia(.05) saturate(1.02) brightness(.8) contrast(1.06); }
+.hero-grade { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.hero-grade--temp { background: #2f74ff; opacity: .15; mix-blend-mode: soft-light; }   /* temperature -25 */
+.hero-grade--vignette { background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0, 0, 0, .128) 100%); }   /* vignette 15 */
+
+/* ---------- Online order (ERP form from app.ekleria.bg, embedded above "Visit us") ---------- */
+.order .section-heading { margin-bottom: clamp(28px, 3.4vw, 44px); }
+.order-intro { max-width: 60ch; margin: 0 auto; color: var(--cream-70); }
+.order-frame {
+  max-width: 1080px;
+  margin: 0 auto;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: #fbf4e7;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+}
+.order-frame iframe { width: 100%; }
+/* same width as the "Visit us" card below it, on every screen size */
+.order-frame { max-width: none; }
+@media (min-width: 981px) {
+  .order-frame { margin-inline: calc(var(--stripe-w) * .85 - var(--page-pad)); }
+}
+/* "Order" in the top menu: a slim gold-outlined pill so it reads as the main action */
+.nav > a.nav-order {
+  padding: 7px 16px;
+  border: 1px solid rgba(232, 181, 99, .55);
+  border-radius: 999px;
+  color: var(--gold-3);
+}
+.nav > a.nav-order::after { display: none; }
+.nav > a.nav-order:hover { border-color: var(--gold-2); color: var(--gold-3); background: rgba(232, 181, 99, .1); }
+.mobile-nav > a.nav-order { color: var(--gold-2); }
+
+/* tighter gap between the order form and the "Visit us" card (was ~230px on desktop) */
+.order { padding-bottom: clamp(24px, 2.6vw, 40px); }
+.order + .visit { padding-top: clamp(16px, 2vw, 32px); }
+/* a little less air between "Услуги" and the order section (was ~185px on desktop) */
+.order { padding-top: clamp(40px, 3.2vw, 56px); }
+
+/* ---------- Holiday opening hours (compact note inside "Работно време") ---------- */
+.holiday[hidden] { display: none; }
+.holiday {
+  position: relative;
+  margin-top: 14px;
+  padding-top: 13px;
+}
+.holiday::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 6%; right: 6%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(160, 107, 36, .55), transparent);
+}
+.holiday-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 9px;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.holiday-title svg { width: 10px; height: 10px; fill: var(--bronze); flex: none; }
+.holiday-cal {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) 6px repeat(3, minmax(0, 1fr));
+  column-gap: 3px;
+}
+.holiday-cal > .holiday-day:nth-child(9)  { grid-column: 10; }
+.holiday-cal > .holiday-day:nth-child(10) { grid-column: 11; }
+.holiday-cal > .holiday-day:nth-child(11) { grid-column: 12; }
+.holiday-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  border-radius: 9px;
+  border: 1px solid rgba(91, 70, 48, .2);
+  background: rgba(255, 250, 240, .26);
+  color: rgba(91, 70, 48, .6);
+}
+.holiday-day b {
+  font-family: var(--serif);
+  font-size: .98rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.holiday-day i {
+  font-style: normal;
+  font-size: .5rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.holiday-day.is-open {
+  background: linear-gradient(150deg, var(--cocoa), var(--espresso));
+  border-color: rgba(232, 181, 99, .45);
+  color: var(--cream-70);
+  box-shadow: 0 5px 12px rgba(36, 21, 9, .2);
+}
+.holiday-day.is-open b { color: var(--gold-3); }
+.holiday-legend {
+  list-style: none;
+  margin: 9px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 16px;
+  font-size: .76rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.holiday-legend li { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.holiday-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(91, 70, 48, .4);
+  background: rgba(255, 250, 240, .4);
+  flex: none;
+}
+.holiday-legend li.is-open .holiday-dot { background: var(--espresso); border-color: var(--gold); }
+.holiday-label { font-weight: 700; color: var(--ink); }
+@media (max-width: 980px) {
+  .holiday-title { justify-content: center; }
+  .holiday-legend { justify-content: center; }
+  .holiday-cal { max-width: 440px; margin: 0 auto; }
+}
+@media (max-width: 640px) {
+  .holiday-cal { column-gap: 2px; grid-template-columns: repeat(8, minmax(0, 1fr)) 4px repeat(3, minmax(0, 1fr)); }
+  .holiday-day { min-height: 34px; border-radius: 8px; }
+  .holiday-day b { font-size: .92rem; }
+  .holiday-day i { font-size: .46rem; letter-spacing: .02em; }
+  .holiday-legend { font-size: .74rem; gap: 3px 12px; }
+}
+
+/* ---------- Map preview under the address ---------- */
+.visit-map-inline {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  border: 1px solid rgba(138, 90, 40, .32);
+  box-shadow: 0 14px 30px rgba(36, 21, 9, .16);
+  aspect-ratio: 760 / 470;
+  isolation: isolate;
+}
+.visit-map-inline picture,
+.visit-map-inline img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.visit-map-inline img {
+  object-fit: cover;
+  object-position: 46% 62%;
+  filter: sepia(.18) saturate(.92);
+  transition: transform .6s var(--ease), filter .4s var(--ease);
+}
+.visit-map-inline:hover img,
+.visit-map-inline:focus-visible img { transform: scale(1.035); filter: none; }
+.visit-map-inline-label {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: linear-gradient(150deg, var(--cocoa), var(--espresso));
+  border: 1px solid rgba(232, 181, 99, .45);
+  color: var(--gold-3);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .25);
+}
+.visit-map-inline-label svg {
+  width: 12px; height: 12px;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+@media (min-width: 981px) {
+  .visit-panel.visit-location-panel { justify-content: flex-start; }
+  /* the map fills whatever height the "Работно време" card gives the row */
+  .visit-location-panel .visit-map-inline { flex: 1 1 0; aspect-ratio: auto; min-height: 170px; }
+  .visit-location-panel .visit-map-inline picture { position: absolute; inset: 0; }
+}
+
+/* "Поръчай" at the end of the product progress line → the order catalogue */
+.product-order-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 18px 9px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 181, 99, .55);
+  background: linear-gradient(135deg, rgba(232, 181, 99, .16), rgba(201, 151, 63, .06));
+  color: var(--gold-3);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 0 18px rgba(232, 181, 99, .12), inset 0 1px 0 rgba(255, 240, 200, .12);
+  transition: background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
+}
+/* the counter style of ".product-stage-head span" must not reach the button label */
+.product-stage-head .product-order-btn span { font: inherit; font-style: normal; letter-spacing: inherit; color: inherit; line-height: 1.2; }
+.product-order-btn svg {
+  width: 14px; height: 14px;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .35s var(--ease);
+}
+.product-order-btn:hover,
+.product-order-btn:focus-visible {
+  background: linear-gradient(135deg, var(--gold-3), var(--gold-2) 55%, var(--gold));
+  border-color: var(--gold-2);
+  color: var(--espresso);
+  box-shadow: 0 8px 26px rgba(232, 181, 99, .35);
+}
+.product-order-btn:hover svg,
+.product-order-btn:focus-visible svg { transform: translateX(3px); }
+
+/* ---------- Services with photos, facts and a quote button (14.12) ---------- */
+.service-list--photo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1200px) { .service-list--photo { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 761px) and (max-width: 1199px) { .service-list--photo .service-photo { aspect-ratio: 2 / 1; } }
+@media (max-width: 760px) { .service-list--photo .service-photo { aspect-ratio: 16 / 9; } }
+@media (max-width: 760px) { .service-list--photo { grid-template-columns: 1fr; } }
+.service-list--photo article {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+.service-photo {
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(232, 181, 99, .18);
+}
+.service-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.95) brightness(.92);
+  transition: transform .8s var(--ease), filter .5s var(--ease);
+}
+.service-list--photo article:hover .service-photo img { transform: scale(1.04); filter: none; }
+.service-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: clamp(22px, 2.4vw, 32px) clamp(22px, 2.4vw, 32px) clamp(24px, 2.6vw, 34px);
+}
+.service-list--photo .service-body > span {
+  position: absolute;
+  top: -44px;
+  right: clamp(18px, 2vw, 26px);
+  margin: 0;
+  font-size: 2.6rem;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .7));
+}
+.service-list--photo h3 { font-size: 1.45rem; margin-bottom: 10px; }
+.service-list--photo p { font-size: .92rem; line-height: 1.6; }
+.service-facts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.service-facts li {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 181, 99, .28);
+  background: rgba(232, 181, 99, .06);
+  color: var(--gold-3);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+.service-cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding: 10px 18px 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 181, 99, .55);
+  background: linear-gradient(135deg, rgba(232, 181, 99, .16), rgba(201, 151, 63, .06));
+  color: var(--gold-3);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
+}
+/* the big gradient numeral style of ".service-list span" must not reach the button label */
+.service-list .service-cta span { display: inline; margin: 0; font: inherit; font-style: normal; background: none; -webkit-text-fill-color: currentColor; color: inherit; }
+.service-cta svg {
+  width: 15px; height: 15px;
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .35s var(--ease);
+}
+.service-cta:hover,
+.service-cta:focus-visible {
+  background: linear-gradient(135deg, var(--gold-3), var(--gold-2) 55%, var(--gold));
+  border-color: var(--gold-2);
+  color: var(--espresso);
+  box-shadow: 0 8px 26px rgba(232, 181, 99, .3);
+}
+.service-cta:hover svg,
+.service-cta:focus-visible svg { transform: translateX(3px); }
+/* the button sits at the bottom of every card, so the four line up */
+.service-body .service-facts { margin-bottom: 22px; }
+.service-body .service-cta { margin-top: auto; }
+
+.services-contact {
+  margin: clamp(26px, 3vw, 38px) 0 0;
+  text-align: center;
+  color: var(--cream-70);
+  font-size: .95rem;
+}
+.services-contact a {
+  color: var(--gold-3);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(232, 181, 99, .45);
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+.services-contact a:hover { text-decoration-color: var(--gold-2); }
+.services-contact i { margin: 0 10px; color: var(--bronze); font-style: normal; font-size: .8em; }
+@media (max-width: 760px) {
+  .services-contact i { display: none; }
+  .services-contact a { display: inline-block; margin: 4px 8px 0; }
+}
+
+/* ============================================================
+   14.12 — services: rotating facts, gold highlight, "Фирми" link
+   ============================================================ */
+.service-list--photo article {
+  cursor: pointer;
+  scroll-margin-top: calc(var(--header-h, 120px) + 24px);
+  transition: translate .45s var(--ease), box-shadow .45s var(--ease), background .35s var(--ease);
+}
+.service-list--photo article:hover,
+.service-list--photo article.is-lit,
+.service-list--photo article.is-picked {
+  background:
+    linear-gradient(var(--espresso), var(--espresso)) padding-box,
+    linear-gradient(160deg, var(--gold-3), var(--gold-2) 45%, var(--gold) 75%, var(--gold-3)) border-box;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .5), 0 0 0 1px rgba(232, 181, 99, .55), 0 0 38px rgba(232, 181, 99, .26);
+}
+.service-list--photo article.is-lit,
+.service-list--photo article.is-picked { translate: 0 -8px; }
+.service-list--photo article.is-flash { animation: serviceFlash 1.1s ease-in-out 2; }
+@keyframes serviceFlash {
+  0%, 100% { box-shadow: 0 30px 70px rgba(0, 0, 0, .5), 0 0 0 1px rgba(232, 181, 99, .55), 0 0 38px rgba(232, 181, 99, .26); }
+  50% { box-shadow: 0 30px 70px rgba(0, 0, 0, .5), 0 0 0 2px rgba(243, 217, 164, .95), 0 0 60px rgba(232, 181, 99, .55); }
+}
+
+/* the facts of each card rotate in one small pill, like the one in the hero */
+.service-ticker {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 16px 0 22px;
+  padding: 7px 15px 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 181, 99, .28);
+  background: rgba(232, 181, 99, .06);
+  color: var(--gold-3);
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+.service-ticker-dot {
+  position: relative;
+  flex: none;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold-2);
+}
+.service-ticker-dot::after,
+.hero-services-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(232, 181, 99, .6);
+  animation: dotRing 2.2s ease-out infinite;
+}
+@keyframes dotRing {
+  0% { transform: scale(1); opacity: .9; }
+  70%, 100% { transform: scale(3.6); opacity: 0; }
+}
+/* reset the big gradient numeral style that ".service-list span" gives every span */
+.service-list .service-ticker-track,
+.service-list .service-ticker-dot { margin: 0; font: inherit; font-style: normal; -webkit-text-fill-color: currentColor; color: inherit; line-height: 1.2; }
+.service-list .service-ticker-track { display: inline-grid; background: none; }
+.service-list .service-ticker-dot { display: block; background: var(--gold-2); }
+.service-list .service-ticker-track > span {
+  grid-area: 1 / 1;
+  display: block;
+  margin: 0;
+  font: inherit;
+  font-style: normal;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: inherit;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .45s var(--ease), transform .45s var(--ease);
+}
+.service-list .service-ticker-track > span.is-on { opacity: 1; transform: none; }
+.service-list .service-ticker-track > span.is-out { opacity: 0; transform: translateY(-8px); }
+.service-body .service-ticker + .service-cta { margin-top: auto; }
+
+/* small arrow at the end of the hero's rotating line → services */
+.hero-services-go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px; height: 28px;
+  margin: -4px -12px -4px 2px;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 181, 99, .5);
+  background: rgba(232, 181, 99, .12);
+  color: var(--gold-3);
+  transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+}
+.hero-services-go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.hero-services-go:hover,
+.hero-services-go:focus-visible { background: linear-gradient(135deg, var(--gold-3), var(--gold-2)); border-color: var(--gold-2); color: var(--espresso); }
+.hero-services-go:hover svg { transform: translateX(2px); }
+@media (max-width: 640px) {
+  .hero-services-go { width: 26px; height: 26px; margin: -6px -14px -6px 0; }
+  .hero-services-go svg { width: 12px; height: 12px; }
+}
+
+/* ============================================================
+   14.12 — smoother scrolling (same look, less work per frame)
+   ============================================================ */
+/* Gold edge stripes: the travelling light used to repaint both full-height stripes on
+   every frame (animated background-position + filter). Now the light is its own layer
+   that only moves (GPU), the stripes themselves are painted once. */
+.edge-stripes::before,
+.edge-stripes::after { content: none; }
+.edge-stripe {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--stripe-w);
+  overflow: hidden;
+  opacity: .82;
+  background:
+    linear-gradient(180deg,
+      rgba(232, 181, 99, .38) 0%,
+      rgba(138, 90, 40, .60) 30%,
+      rgba(201, 151, 63, .74) 52%,
+      rgba(138, 90, 40, .54) 76%,
+      rgba(232, 181, 99, .38) 100%),
+    linear-gradient(90deg, rgba(201, 151, 63, .62), rgba(201, 151, 63, .1));
+  -webkit-mask-image: linear-gradient(90deg,
+      transparent 0 3%, rgba(0, 0, 0, .95) 8%, transparent 13% 21%,
+      rgba(0, 0, 0, .8) 25%, transparent 29% 37%,
+      rgba(0, 0, 0, .6) 40%, transparent 43% 50%,
+      rgba(0, 0, 0, .42) 52%, transparent 54% 60%,
+      rgba(0, 0, 0, .26) 61.5%, transparent 63% 100%);
+  mask-image: linear-gradient(90deg,
+      transparent 0 3%, rgba(0, 0, 0, .95) 8%, transparent 13% 21%,
+      rgba(0, 0, 0, .8) 25%, transparent 29% 37%,
+      rgba(0, 0, 0, .6) 40%, transparent 43% 50%,
+      rgba(0, 0, 0, .42) 52%, transparent 54% 60%,
+      rgba(0, 0, 0, .26) 61.5%, transparent 63% 100%);
+  filter: drop-shadow(0 0 11px rgba(232, 181, 99, .55)) brightness(1.08);
+}
+.edge-stripe--l { left: 0; }
+.edge-stripe--r { right: 0; transform: scaleX(-1); }
+.edge-beam,
+.edge-flash {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.edge-beam--a {
+  height: 30%;
+  background: linear-gradient(180deg,
+      transparent 0%,
+      rgba(201, 151, 63, .24) 30%,
+      rgba(244, 174, 55, .82) 46%,
+      rgba(255, 203, 82, 1) 50%,
+      rgba(232, 165, 47, .88) 55%,
+      rgba(201, 151, 63, .24) 70%,
+      transparent 100%);
+  animation: edgeBeamA 8.5s linear infinite;
+}
+.edge-beam--b {
+  height: 12%;
+  background: linear-gradient(180deg,
+      transparent 0%,
+      rgba(201, 151, 63, .08) 26%,
+      rgba(232, 165, 47, .7) 48%,
+      rgba(255, 196, 66, .94) 52%,
+      rgba(201, 151, 63, .12) 74%,
+      transparent 100%);
+  animation: edgeBeamB 8.5s linear infinite;
+}
+.edge-flash {
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(255, 214, 120, .12), rgba(255, 200, 90, .26) 70%, rgba(255, 214, 120, .12));
+  opacity: 0;
+  will-change: opacity;
+  animation: edgeFlash 8.5s linear infinite;
+}
+/* same path and timing as the old background-position animation */
+@keyframes edgeBeamA {
+  0% { transform: translateY(-140%); }
+  66%, 100% { transform: translateY(373.3%); }
+}
+@keyframes edgeBeamB {
+  0% { transform: translateY(-953.3%); }
+  66%, 100% { transform: translateY(1063.3%); }
+}
+@keyframes edgeFlash {
+  0%, 38% { opacity: 0; }
+  50% { opacity: 1; }
+  62%, 100% { opacity: 0; }
+}
+@media (max-width: 760px) {
+  .edge-stripe { width: 26px; opacity: .56; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edge-beam, .edge-flash { animation: none; }
+}
+
+/* the menu bar is almost opaque once scrolled: blurring the page behind it on every
+   frame cost a lot and was barely visible */
+.site-header.scrolled {
+  background: rgba(13, 8, 5, .94);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+/* film grain without a blend mode (the blend forced the whole screen to be re-mixed) */
+.grain { mix-blend-mode: normal; opacity: .035; }
+/* the pulsing dot only scales a ring now (no box-shadow repaint) */
+.hero-services-dot { position: relative; animation: none; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .service-ticker-dot::after, .hero-services-dot::after { animation: none; opacity: 0; }
+  .service-list .service-ticker-track > span { transition: none; }
+}
+.is-scrolling .brand span,
+.is-scrolling .product-slide-copy h3 { animation-play-state: paused; }
+/* "Услуги" now follows the video section (it used to follow the products) */
+.services { padding-top: clamp(56px, 6vw, 110px); }
+/* services: no numbering; the rotating pills and the buttons line up across the cards */
+.service-list--photo .service-body > span:first-child { display: none; }
+.service-list--photo .service-body > p { margin-bottom: 18px; }
+.service-list--photo .service-body .service-ticker { margin: auto 0 20px; }
+.service-list--photo .service-body .service-ticker + .service-cta { margin-top: 0; }
+
+/* "Ново!" — a small black-and-gold star seal before "Поръчайте онлайн.", it gives a little
+   shake every few seconds to invite a look at the catalogue (transform only, GPU) */
+.market-new {
+  position: relative;
+  display: inline-grid;
+  vertical-align: middle;
+  margin: -8px 9px -8px 0;
+  text-decoration: none !important;
+  animation: newSealNudge 4.2s ease-in-out 1.2s infinite;
+  transform-origin: 50% 55%;
+}
+.market-new-seal {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  background: linear-gradient(135deg, #f3d9a4, #c9973f 45%, #8a5a28 70%, #e8b563);
+  clip-path: polygon(50% 0%, 57% 9%, 69% 4%, 72% 16%, 85% 15%, 84% 28%, 96% 31%, 91% 43%, 100% 50%, 91% 57%, 96% 69%, 84% 72%, 85% 85%, 72% 84%, 69% 96%, 57% 91%, 50% 100%, 43% 91%, 31% 96%, 28% 84%, 15% 85%, 16% 72%, 4% 69%, 9% 57%, 0% 50%, 9% 43%, 4% 31%, 16% 28%, 15% 15%, 28% 16%, 31% 4%, 43% 9%);
+}
+/* the black centre, inset so a thin gold rim stays visible */
+.market-new-seal::before {
+  content: "";
+  position: absolute;
+  inset: 1.6px;
+  z-index: -1;
+  background: radial-gradient(circle at 35% 30%, #3a2614, #120a06 70%);
+  clip-path: inherit;
+}
+/* a gold glint sweeping across */
+.market-new-seal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(110deg, transparent 38%, rgba(255, 238, 200, .55) 50%, transparent 62%);
+  transform: translateX(-120%);
+  animation: newSealGlint 4.2s ease-in-out 1.2s infinite;
+  pointer-events: none;
+}
+.market-new-seal > span {
+  font-family: var(--sans);
+  font-size: 7.4px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: #f3d9a4;
+  line-height: 1;
+  translate: .3px 0;
+}
+/* a tiny twinkle next to the seal */
+.market-new::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -3px;
+  width: 8px;
+  height: 8px;
+  background:
+    linear-gradient(90deg, transparent 42%, #fff4d6 50%, transparent 58%),
+    linear-gradient(0deg, transparent 42%, #fff4d6 50%, transparent 58%);
+  opacity: 0;
+  animation: newSealTwinkle 4.2s ease-in-out 1.2s infinite;
+  pointer-events: none;
+}
+@keyframes newSealNudge {
+  0%, 62%, 100% { transform: none; }
+  66% { transform: rotate(-12deg) scale(1.1); }
+  70% { transform: rotate(10deg) scale(1.12); }
+  74% { transform: rotate(-7deg) scale(1.08); }
+  78% { transform: rotate(4deg) scale(1.04); }
+  82% { transform: rotate(-1deg); }
+}
+@keyframes newSealGlint {
+  0%, 60% { transform: translateX(-120%); }
+  84%, 100% { transform: translateX(120%); }
+}
+@keyframes newSealTwinkle {
+  0%, 64%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
+  72% { opacity: 1; transform: scale(1.1) rotate(45deg); }
+  82% { opacity: 0; transform: scale(.4) rotate(90deg); }
+}
+.market-new:hover { animation-play-state: paused; }
+@media (max-width: 640px) {
+  .market-new { margin: -7px 7px -7px 0; }
+  .market-new-seal { width: 25px; height: 25px; }
+  .market-new-seal > span { font-size: 6.2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .market-new, .market-new-seal::after, .market-new::after { animation: none; }
+}
+/* "Ново!" text sits comfortably inside the star */
+.market-new-seal { width: 33px; height: 33px; }
+.market-new-seal > span { font-size: 6.6px; letter-spacing: 0; }
+@media (max-width: 640px) {
+  .market-new-seal { width: 27px; height: 27px; }
+  .market-new-seal > span { font-size: 5.5px; }
+}
+/* rotating facts: the old line fades out first, then the new one comes in (no overlap) */
+.service-list .service-ticker-track > span.is-out { transition: opacity .22s ease, transform .3s var(--ease); }
+.service-list .service-ticker-track > span.is-on { transition: opacity .4s var(--ease) .2s, transform .45s var(--ease) .2s; }
