@@ -4272,3 +4272,25 @@ html.js-reveal [data-reveal].is-visible {
 }
 .footer-legal a:hover { text-decoration-color: var(--gold-2); }
 @media (max-width: 640px) { .footer-legal { gap: 4px 14px; } .footer-legal i { display: none; } }
+
+/* gold ribbon: only the two words "Поръчайте" / "Зареждаме" are underlined, the rest of the messages are plain */
+.market-announcement .market-order a.market-catalog-link { text-decoration: none; }
+.market-announcement .market-order a.market-catalog-link .mk-u { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.market-announcement .market-order a.market-catalog-link:hover .mk-u { text-decoration-thickness: 2px; }
+@media (max-width: 640px) {
+  .market-announcement { padding: 6px 12px 7px; text-wrap: balance; }
+  .market-announcement > p,
+  .market-announcement > p.market-order {
+    display: inline;
+    white-space: normal;
+    font-size: min(11px, 2.66vw);
+    letter-spacing: -.01em;
+    line-height: 1.55;
+    padding: 0;
+    border: 0;
+  }
+  .market-announcement > p.market-order + p.market-order { margin-left: .55em; }
+  .market-announcement .market-new { margin: -7px 5px -7px 0; }
+  .market-announcement .market-new-seal { width: 24px; height: 24px; }
+  .market-announcement .market-new-seal > span { font-size: 5px; }
+}
