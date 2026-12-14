@@ -690,7 +690,7 @@ function scrollToAnchor(hash, scrollShift = 0) {
   preloadAbove(anchorTop(entry));
 
   // touchmove, not touchstart: the tap that asks for the scroll must not cancel it
-  const gestures = ["wheel", "touchmove", "keydown"];
+  const gestures = ["wheel", "touchmove", "keydown", "pointerdown"];
   const root = document.documentElement;
   const from = window.scrollY;
   const started = performance.now();
@@ -699,11 +699,23 @@ function scrollToAnchor(hash, scrollShift = 0) {
   let settleUntil = 0;
   let frame = 0;
   let done = false;
+  let lastSet = -1;
+
+  /* Every position we set is remembered. If the page is somewhere else on the next
+     frame, the visitor scrolled it — often over the order form, whose wheel and touch
+     events stay inside the form's frame and never reach this page — so let go at once
+     instead of pulling the page back (that was the "stuck" scroll after "Поръчай"). */
+  function go(y) {
+    window.scrollTo(0, y);
+    lastSet = window.scrollY;
+  }
 
   function finish() {
     done = true;
     window.cancelAnimationFrame(frame);
     root.style.scrollBehavior = "";
+    root.style.overflowAnchor = "";
+    window.removeEventListener("blur", finish);
     gestures.forEach((type) => window.removeEventListener(type, finish));
     if (cancelAnchorScroll === finish) cancelAnchorScroll = null;
   }
@@ -714,6 +726,7 @@ function scrollToAnchor(hash, scrollShift = 0) {
      frame lost to the closing menu overlay simply corrects itself. */
   function step(now) {
     if (done) return;
+    if (lastSet >= 0 && Math.abs(window.scrollY - lastSet) > 3) return finish();
     const want = anchorTop(entry);
     const progress = Math.min(1, (now - started) / span);
 
@@ -721,12 +734,12 @@ function scrollToAnchor(hash, scrollShift = 0) {
       const eased = progress < 0.5
         ? 4 * progress * progress * progress
         : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-      window.scrollTo(0, from + (want - from) * eased);
+      go(from + (want - from) * eased);
     } else {
       /* Arrived: keep the element pinned. Anything that loads above shifts the
          target, and following it exactly is what keeps the section framed. */
       const drift = want - window.scrollY;
-      window.scrollTo(0, want);
+      go(want);
       if (!settleUntil) settleUntil = now + 1200;
       if (Math.abs(drift) > 2) settleUntil = Math.max(settleUntil, now + 600);
       if (now > settleUntil || now > hardStop) return finish();
@@ -736,8 +749,12 @@ function scrollToAnchor(hash, scrollShift = 0) {
   }
 
   gestures.forEach((type) => window.addEventListener(type, finish, { passive: true, once: true }));
+  // tapping or clicking into the order form moves the focus into its frame
+  window.addEventListener("blur", finish, { once: true });
   cancelAnchorScroll = finish;
   root.style.scrollBehavior = "auto";
+  // only this script moves the page while it glides (the browser's own scroll anchoring would look like a visitor scroll)
+  root.style.overflowAnchor = "none";
   frame = window.requestAnimationFrame(step);
 
   return true;
